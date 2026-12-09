@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metadata audit: Met Egyptian Art</title>
+<style>
+/* VOICE: a museum registrar's audit — exact, calm, every number traceable to the data.
+   IDEA: a frieze. Each object is a figure in the band; the band is the collection.
+   PICTURE: the opening frieze splits every object by what a simple AAT lookup actually does to it.
+   COLOUR and TYPE: black-glaze ink and terracotta, ochre for half-right; Marcellus capitals (inscription lettering), Plex for the work.
+   LAYOUT: black frieze band with the finding, tabs below, one reading column with tables full width; object browser as list + detail. */
+:root{color-scheme:dark;
+--bg:light-dark(#fbf8f1,#262626);--panel:light-dark(#ffffff,#2f2f2f);--ink:light-dark(#3b3b3b,#ecebe8);--mute:light-dark(#655d55,#b8b2aa);--head:light-dark(#675647,#e3bd90);
+--line:light-dark(#e6dfd0,#454340);--clay:light-dark(#1f6b5b,#4fc1a6);--ochre:light-dark(#ac7845,#e0b072);--right:light-dark(#35261e,#ecebe8);
+--soft:light-dark(#f3eee3,#363533);--none:light-dark(#e6e0d4,#4b4946);
+--glaze:var(--bg);--glazeInk:var(--ink);--bone:var(--ink);--terra:var(--clay);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--sans);font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:0;max-width:70ch}a{color:var(--clay)}code,.mono{font-family:var(--mono);font-size:.86em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.frieze{background:var(--glaze);color:var(--glazeInk)}
+.frieze .wrap{max-width:1240px;margin:auto;display:flex;flex-direction:column;gap:18px}
+.frieze p{color:var(--mute)}.frieze .lede{font-size:18px;max-width:64ch}
+.meander{height:14px;background:repeating-linear-gradient(90deg,var(--terra) 0 2px,transparent 2px 14px),linear-gradient(var(--terra),var(--terra)) bottom/100% 2px no-repeat,linear-gradient(var(--terra),var(--terra)) top/100% 2px no-repeat;opacity:.75}
+.stackbar{display:flex;height:84px;border-radius:3px;overflow:hidden;outline:1px solid var(--line)}
+.stackbar>div{height:100%;position:relative;transition:filter .2s}.stackbar>div:hover{filter:brightness(1.15)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 22px;font-size:14px}
+.legend div{display:flex;gap:9px;align-items:baseline}.sw{width:12px;height:12px;border-radius:2px;flex:none;transform:translateY(1px)}
+.legend b{font-variant-numeric:tabular-nums;margin-left:auto;padding-left:8px;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--glaze);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.figs b{font:400 clamp(26px,3vw,34px)/1.1 var(--sans);color:var(--clay)}.figs span{font-size:14px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:auto;padding:8px max(5vw,16px) 0;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px 12px;border-bottom:3px solid transparent;font-weight:500;min-height:44px}
+nav a[aria-current]{color:var(--ink);border-color:var(--clay)}
+main{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 80px}
+section{display:none;flex-direction:column;gap:22px}section.on{display:flex}
+.note{font-size:14px;color:var(--mute)}
+.todo{border-left:3px solid var(--clay);background:var(--soft);padding:14px 18px;border-radius:0 6px 6px 0;max-width:80ch}
+.todo h3{margin-bottom:6px}.todo ol,.todo ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar .t{background:var(--none);height:12px;border-radius:2px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--clay)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;background:var(--none);margin:1px 3px 1px 0;white-space:nowrap}
+.pill.bad{background:var(--clay);color:#fff}.pill.half{background:var(--ochre);color:#1b1512}.pill.good{background:var(--right);color:var(--bg)}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px}
+button{cursor:pointer;font-weight:500}button:hover{border-color:var(--clay)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.heat td.h{text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+.fig{position:relative;min-height:560px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.filters{display:flex;flex-wrap:wrap;gap:8px}.filters input{flex:1 1 240px}
+.browse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.list button{all:unset;cursor:pointer;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-height:44px}
+.list button:hover,.list button[aria-pressed=true]{background:var(--soft)}.list small{color:var(--mute)}
+.detail{position:sticky;top:76px}.detail dl{display:grid;grid-template-columns:9em 1fr;gap:6px 12px;margin:0;font-size:14px}.detail dt{color:var(--mute)}
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.pager span:last-child{display:flex;gap:8px}
+.progress{height:6px;background:var(--none);border-radius:3px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--clay)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.browse{grid-template-columns:1fr}.detail{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.stackbar{height:60px}.detail dl{grid-template-columns:7em 1fr}}
+.sv{border-bottom:1px solid var(--line)}.sv summary{display:grid;grid-template-columns:minmax(120px,15em) minmax(60px,1fr) 5.5em 5.5em minmax(0,2fr);gap:12px;align-items:center;padding:9px 4px;cursor:pointer;font-size:14px;list-style:none}
+.sv summary::-webkit-details-marker{display:none}.sv[open] summary{background:var(--soft)}.svf{font-weight:500;overflow-wrap:anywhere}.svb{background:var(--none);height:10px;border-radius:2px;overflow:hidden}.svb i{display:block;height:100%;background:var(--clay)}
+.svn{text-align:right;font-variant-numeric:tabular-nums}.svd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;padding:12px 4px 20px}.svd h4{margin:10px 0 4px;font:600 13px "IBM Plex Sans",sans-serif;color:var(--mute)}.svd td{overflow-wrap:anywhere}
+.svh{display:grid;grid-template-columns:minmax(120px,15em) minmax(60px,1fr) 5.5em 5.5em minmax(0,2fr);gap:12px;padding:0 4px 6px;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.sv summary,.svh{grid-template-columns:1fr 4.5em 4.5em}.svb,.svh span:nth-child(2){display:none}.svi{grid-column:1/-1}.svh span:last-child{display:none}}
+.smctl label,.smsel{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.smctl{align-items:end}.smctl input,.smctl select,.smbar select{flex:none}
+.smprog{height:6px;background:var(--none);border-radius:3px;overflow:hidden}.smprog i{display:block;height:100%;width:0;background:var(--clay);transition:width .2s}
+.smstage{display:flex;flex-direction:column;gap:10px;outline:none;background:var(--bg)}
+.smbar{align-items:end}.smbar input{flex:1 1 260px}
+.smlegend{display:flex;flex-wrap:wrap;gap:6px}.smlegend:empty{display:none}
+.smchip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 11px;border-radius:999px;font-size:13.5px;font-weight:500;background:var(--panel)}
+.smchip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.smdot{width:10px;height:10px;border-radius:50%;flex:none}
+.smwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:16px;align-items:stretch}
+.smmap{position:relative;height:min(78vh,820px);min-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.smmap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.smzoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}.smzoom button{width:44px;padding:0;font-size:20px;box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+.smtoggles{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:4px 10px;border-radius:6px;border:1px solid var(--line)}
+.smtoggles input{min-height:auto}.smtoggles span{font-size:12px}
+.smtip{position:absolute;z-index:2;pointer-events:none;max-width:320px;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:6px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 14px rgb(0 0 0 / .25)}
+.smtip span{opacity:.75;font-size:12px}.smtip[hidden]{display:none}
+.smside{display:flex;flex-direction:column;gap:10px;min-height:0}.smside .card{flex:1;overflow:auto;max-height:min(78vh,820px)}
+.smdl button{font-size:14px;padding:7px 10px;min-height:40px}
+.smh4{margin:6px 0 0;font:600 13px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.smnb{margin:4px 0 0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.smstage:fullscreen,.smstage.smfull{position:fixed;inset:0;z-index:100;padding:12px 14px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px;overflow:hidden}
+.smstage:fullscreen .smwrap,.smstage.smfull .smwrap{min-height:0;height:100%}
+.smstage:fullscreen .smmap,.smstage.smfull .smmap{height:100%;min-height:0}
+.smstage:fullscreen .smside .card,.smstage.smfull .smside .card{max-height:none}
+@media(max-width:860px){.smwrap{grid-template-columns:1fr}.smmap{height:68vh}.smside .card{max-height:none}
+ .smstage:fullscreen .smwrap,.smstage.smfull .smwrap{grid-template-rows:minmax(0,1fr) auto}.smstage:fullscreen .smside,.smstage.smfull .smside{max-height:34vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* semantic map: datamapplot-style topic map; full screen is on black */
+.smtree{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.smtree ul{list-style:none;margin:4px 0 0 18px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.smtree a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:7px}.smtree a:hover{text-decoration:underline}
+.smtree .note{font-size:12px}.smdot.sm{width:7px;height:7px}
+.smtip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.smmap{border-radius:2px!important}
+.smstage.smdark{background:#000;color:#ece8e1;--panel:#000;--bg:#000;--ink:#ece8e1;--mute:#8d877e;--line:#2a2723;--soft:#111;--clay:#44b39a}
+.smstage.smdark .smmap{background:#000;border:0}
+.smstage.smdark input,.smstage.smdark select,.smstage.smdark button{background:#111!important;color:#ece8e1!important;border:1px solid #2f2b27!important}
+.smstage.smdark .smchip{background:#0b0b0b}.smstage.smdark .smchip[aria-pressed=true]{box-shadow:inset 0 0 0 1px #ece8e1}
+.smstage.smdark .smwrap{position:relative;display:block;height:100%}
+.smstage.smdark .smside{position:absolute;top:12px;right:12px;width:min(340px,40vw);max-height:calc(100% - 70px);z-index:3}.smstage.smdark .smdl{display:none}
+.smstage.smdark .smside .card{background:rgba(10,10,10,.82);border:1px solid #2a2723;backdrop-filter:blur(6px);color:#ece8e1;max-height:100%}
+.smstage.smdark .smtree a,.smstage.smdark .card a{color:#ece8e1}
+.smstage.smdark .smzoom{top:auto;bottom:12px;right:auto;left:12px;flex-direction:row}.smstage.smdark .smtoggles{left:auto;right:12px;bottom:12px;background:rgba(10,10,10,.8);border-color:#2a2723;color:#8d877e}
+.smstage.smdark .smtip{background:#ece8e1;color:#111}
+/* ---- minimal layer: shared by every page of the site ---- */
+body{font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}
+h1,h2{font-family:var(--serif)!important;color:var(--head);font-weight:400;letter-spacing:-.01em;line-height:1.15}
+h3{font-family:var(--sans)!important;font-weight:600;letter-spacing:0;line-height:1.3;font-size:15.5px}
+h1{font-size:clamp(30px,3.6vw,42px)}h2{font-size:clamp(22px,2.4vw,28px)}
+.kicker{color:var(--clay)!important;text-transform:uppercase;letter-spacing:.08em;font-size:12px!important;font-weight:600}
+code,.mono,pre,kbd{font-family:var(--mono)}
+a{color:var(--clay);text-underline-offset:2px;text-decoration-thickness:1px}
+.meander{display:none!important}
+header.hero,header.band,header.frieze{background:var(--bg)!important;color:var(--ink);border-bottom:1px solid var(--line)}
+header.hero p,header.band p,header.frieze p,header.frieze .note{color:var(--ink)}
+.lede{font-size:17.5px!important;line-height:1.6}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.sitebar{border-bottom:1px solid var(--line);background:var(--bg);font-family:var(--sans)}
+.sitebar .sb-in{max-width:1240px;margin:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;padding:12px max(5vw,16px)}
+.sitebar .sb-brand{color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:17px;margin-right:auto}
+.sitebar .sb-brand::before{content:"";display:inline-block;width:10px;height:10px;background:var(--clay);margin-right:9px;vertical-align:1px}
+.sitebar .sb-brand span{color:var(--mute);font-weight:400}
+.sitebar nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sitebar nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:1px solid transparent}
+.sitebar nav a:hover{color:var(--ink)}.sitebar nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+header.sitebar{display:block!important;padding:0!important;position:static!important;gap:0!important;border-bottom:1px solid var(--line)!important}
+.sitebar nav{position:static!important;border:0!important;background:none!important;z-index:auto!important}
+.sitebar nav a{min-height:0!important;padding:4px 0!important;font-weight:400!important;border-bottom:1px solid transparent!important}
+.sitebar nav a[aria-current=page]{border-bottom:2px solid var(--clay)!important;color:var(--ink)!important}
+nav .scroll a{border-bottom-width:2px}nav .scroll a[aria-current]{border-color:var(--clay)}
+.figs b,.st b{color:var(--ink)!important;font-family:var(--serif)!important;font-weight:400!important}.st.warn b{color:var(--clay)!important}
+.tool .q{color:var(--ink)!important;font-weight:500}
+.tool h3{font-family:var(--serif)!important;font-weight:400;font-size:21px}
+button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.banner,pre{border-radius:2px!important}
+.btn.p,.frieze button:not(.ghost):not(:disabled){background:var(--clay)!important;color:#10201c!important}
+.frieze input,.frieze select{background:var(--panel)!important;border:1px solid var(--line)}
+@media(max-width:600px){.sitebar .sb-in{gap:6px 16px}.sitebar nav{gap:4px 14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="sitebar"><div class="sb-in"><a class="sb-brand" href="../index.html">Met Egyptian Art <span>· dept. 10</span></a><nav aria-label="Site"><a href="../index.html">Overview</a><a href="fields.html">Fields</a><a href="semantic-analysis.html" aria-current="page">Semantic analysis</a><a href="vector-space.html">Vector space</a><a href="diagnostics.html">Diagnostics</a><a href="live.html">Live audit</a><a href="index.html">All tools</a></nav></div></header>
+<header class="frieze band">
+  <div class="wrap">
+    <h1 id="heroTitle">How the department's descriptions read</h1>
+    <p class="lede" id="heroLede"></p>
+    <div class="meander" aria-hidden="true"></div>
+    <div class="stackbar" id="hero" role="img" aria-label="Object-type lookup outcome for all objects"></div>
+    <div class="legend" id="heroLegend"></div>
+    <div class="figs" id="heroFigs"></div>
+  </div>
+</header>
+<nav aria-label="Sections"><div class="scroll" id="tabs"></div></nav>
+<main>
+<section id="overview">
+  <h2>What to fix first</h2>
+  <div class="todo"><ol id="todo"></ol></div>
+  <div class="cols">
+    <div class="card"><h3>How often each field is filled</h3><div class="bars" id="fill"></div>
+      <p class="note">Culture and Classification are empty for every object; place (region, site, locus), excavation and time (period, dynasty, reign) carry the description instead.</p></div>
+    <div class="card"><h3>What each finding rests on</h3>
+      <p id="restsOn"></p>
+      <p>The AAT checks call the lookup tables in <code>met_harvester/aat.py</code> (with this department's own terms, checked against the Getty AAT, when the Site Action has added them) through a simple lookup: exact match, then the first key found inside the term. Each verdict shows what that lookup would record.</p></div>
+  </div>
+</section>
+
+<section id="object-types">
+  <h2>The lookup takes the first key it finds anywhere in the name</h2>
+  <p><code>get_aat_uri()</code> tries an exact match, then returns the first table key that is a substring of the term, or the term a substring of a key. Table order decides ties, so a name can pick up a key that sits inside another word, or a vaguer key that comes first in the table. The table below shows, for every verdict, the most common names and the key they get.</p>
+  <div class="card"><h3>Every object name, by what the lookup does with it</h3><div class="scroll"><table class="stack" id="nvTable"></table></div></div>
+  <div class="cols">
+    <div class="card"><h3>Shapes still missing from the table</h3>
+      <p class="note">Object names reduced to their type: "fragment" removed, text after a comma (owner, tomb, site) dropped, plurals made singular. <span id="shapeStat"></span></p>
+      <div class="scroll"><table id="shapes"></table></div><button type="button" data-copy="shapes">Copy missing types as CSV</button></div>
+    <div class="todo"><h3>What to change</h3><ul>
+      <li>Drop the substring fallback, or match on whole words and prefer the longest key.</li>
+      <li>Parse the name first: shape, then "fragment", then the rest. <span id="fragStat"></span></li>
+      <li>Record fragment status apart from the object type, so a relief fragment is not typed as a whole relief.</li>
+      <li id="addTypes">Add the department's own common types to the table.</li></ul></div>
+  </div>
+</section>
+
+<section id="materials">
+  <h2>Material terms are mostly right, but compound media lose all but one material</h2>
+  <div class="cols">
+    <div class="card"><h3>Every medium, by what the lookup does with it</h3><div class="scroll"><table class="stack" id="mvTable"></table></div></div>
+    <div class="card"><h3>Structure inside the Medium field</h3><div class="bars" id="medStruct"></div>
+      <p class="note">"Limestone, paint" names a second material; "Travertine (Egyptian alabaster)" gives a second name for the same one. Some Medium fields hold whole catalogue notes.</p></div>
+  </div>
+  <div class="card"><h3>Material words with no table entry</h3><div class="scroll"><table id="medParts"></table></div><button type="button" data-copy="medParts">Copy as CSV</button></div>
+</section>
+
+<section id="place">
+  <h2 id="placeTitle">Place and time come as hierarchies</h2>
+  <p>Egyptian Art records say where an object was found (Region, Subregion, Locus, often with the excavation) and when it was made (Period, Dynasty, Reign). Each finer level should come with the coarser ones; a mapping that keeps only one level, or splits them into unrelated fields, loses what makes them useful for grouping and for matching.</p>
+  <div class="cols">
+    <div class="card"><h3>Place levels per object</h3><div class="bars" id="placeLevels"></div><p class="note" id="placeNote"></p></div>
+    <div class="card"><h3>Time levels per object</h3><div class="bars" id="timeLevels"></div><p class="note" id="timeNote"></p></div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>Most common regions and sites</h3><div class="scroll"><table id="placeTop"></table></div></div>
+    <div class="card"><h3>Most common dynasties and reigns</h3><div class="scroll"><table id="timeTop"></table></div></div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>Excavations</h3><div class="bars" id="excav"></div><p class="note" id="excavNote"></p></div>
+    <div class="card"><h3>How the findspot is qualified</h3><div class="bars" id="geoTypes"></div><p class="note">"From", "Probably from", "Said to be from" change how much a findspot can be trusted; they belong with the place, not in a separate field nobody reads.</p></div>
+  </div>
+</section>
+
+<section id="dates">
+  <h2>Dates are clean as numbers; the wording around them is what gets lost</h2>
+  <div class="card"><h3>Period labels against the dates recorded under them</h3>
+    <p class="note">Each line spans the 5th percentile of begin dates to the 95th percentile of end dates; the thick part is the median begin to median end. Periods with at least 40 objects.</p>
+    <div class="fig" id="periodFig"><svg aria-label="Period ranges"></svg></div></div>
+  <div class="cols">
+    <div class="card"><h3>Qualifiers in the Object Date text</h3><div class="bars" id="dateQ"></div><p class="note">These disappear when the date becomes two integers. "or later" and "?" change what a date means.</p></div>
+    <div class="card"><h3>Checks</h3><table id="dateChecks"></table></div>
+  </div>
+</section>
+
+<section id="makers">
+  <h2 id="makersTitle">Makers</h2>
+  <div class="todo"><p id="cidText"></p></div>
+  <div class="card"><h3>Constituent IDs shared by different ULAN identities</h3><div class="scroll"><table class="stack" id="cidTable"></table></div></div>
+  <div class="cols">
+    <div class="card"><h3>Attribution level, from prefix and name</h3><div class="bars" id="attrLevels"></div>
+      <p class="note" id="attrNote"></p></div>
+    <div class="card"><h3>ULAN identities whose objects mix levels</h3><div class="scroll"><table class="stack" id="ulanTable"></table></div></div>
+  </div>
+</section>
+
+<section id="subjects">
+  <h2 id="subjectsTitle">Subject terms</h2>
+  <div class="cols">
+    <div class="card"><h3>Subject links by vocabulary</h3><table id="tagForms"></table>
+      <p class="note" id="tagFormsNote"></p></div>
+    <div class="card"><h3>Can titles fill the gap?</h3><div id="titleEval"></div></div>
+  </div>
+  <div class="card"><h3>Terms titles would add to untagged objects</h3><div class="bars" id="gainTerms"></div></div>
+</section>
+
+<section id="profiles">
+  <h2>Completeness depends on the period</h2>
+  <p>Share of objects with each field filled, for the largest periods (Classification is empty in this department, so period is the grouping). A single validation shape across all of them will either miss gaps or flag normal absences.</p>
+  <div class="card scroll"><table class="heat" id="heat"></table></div>
+  <p class="note" id="clsMulti"></p>
+</section>
+
+<section id="survey"><h2>Every field, every value</h2><p>A content survey of every CSV field for the department: how often each is filled, how many distinct values it holds, what shapes those values take, and the problems found in them. Open a field to see its most frequent values.</p>
+ <div class="filters"><input id="svQ" type="search" placeholder="Filter fields" aria-label="Filter fields"><select id="svMode" aria-label="Show"><option value="">All fields</option><option value="filled">Fields with values</option><option value="issues">Fields with problems</option><option value="empty">Always-empty fields</option></select></div>
+ <p class="note" id="svCount"></p><div class="card"><div class="svh"><span>Field</span><span>Filled</span><span style="text-align:right">Objects</span><span style="text-align:right">Distinct</span><span>Problems found</span></div><div id="svList"></div></div></section>
+<section id="semantic-map"><h2>Semantic map of a description field</h2>
+ <p>Each distinct value of the chosen field becomes a point. Values close together are close in meaning, as judged by a small language model that runs in your browser (MiniLM, downloaded once, about 23 MB). The spelling option needs no download: it groups values by shared letters and words instead of by meaning.</p>
+ <div class="filters smctl">
+  <label>Field<select id="smField"></select></label>
+  <label>Similarity<select id="smBackend"><option value="minilm">Meaning (MiniLM)</option><option value="hash">Spelling (offline)</option></select></label>
+  <label>Layout<select id="smProj"><option value="umap">UMAP (clear topics)</option><option value="pca">PCA (fast)</option></select></label>
+  <label>Most frequent values to map<input id="smLimit" type="number" min="20" max="20000" value="3000" style="width:7em"></label>
+  <button type="button" id="smBuild">Build map</button>
+ </div>
+ <div class="smprog" id="smProg" hidden><i id="smBar"></i></div><p class="note" id="smNote" aria-live="polite"></p>
+ <p class="note" id="smInfo"></p>
+ <div id="smStage" class="smstage" tabindex="-1">
+  <div class="filters smbar"><input id="smQ" type="search" placeholder="Search by meaning, e.g. funerary figure, offering bearer, king making an offering" aria-label="Search by meaning"><button type="button" id="smSearch">Search</button>
+   <label class="smsel">Colour<select id="smColor"><option value="fine">by subtopic</option><option value="topic">by topic</option><option value="freq">by frequency</option><option value="one">one colour</option></select></label>
+   <button type="button" id="smFit">Reset view</button><button type="button" id="smFull" aria-pressed="false">Full screen</button></div>
+  <div class="smlegend" id="smLegend"></div>
+  <div class="smwrap">
+   <div class="smmap"><canvas id="smCanvas" aria-label="Semantic map. Drag to pan, scroll or pinch to zoom, double-click to zoom in, F for full screen."></canvas>
+    <div class="smtip" id="smTip" hidden></div>
+    <div class="smzoom"><button type="button" id="smIn" aria-label="Zoom in">+</button><button type="button" id="smOut" aria-label="Zoom out">−</button></div>
+    <div class="smtoggles"><label><input type="checkbox" id="smLabels" checked> Labels</label><label><input type="checkbox" id="smRegions" checked> Boundaries</label><label><input type="checkbox" id="smLand"> Landscape</label><span>drag · scroll · double-click · F</span></div></div>
+   <div class="smside"><div class="card" id="smPanel"><p class="note">Pick a field and press Build map.</p></div>
+    <div class="filters smdl"><button type="button" id="smPng">Save image (PNG)</button><button type="button" id="smCsv">Map (CSV)</button><button type="button" id="smJson">Embeddings (JSON)</button></div></div>
+  </div>
+ </div>
+</section>
+<section id="browse">
+  <h2>Every object, with what the audit reads in it</h2>
+  <div class="progress" id="prog" hidden><i></i></div><p class="note" id="progText"></p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search title, name, accession, artist" aria-label="Search">
+    <select id="fv" aria-label="Object-type verdict"></select>
+    <select id="fl" aria-label="Attribution level"></select>
+    <select id="fc" aria-label="Period"></select>
+    <select id="fx" aria-label="Other filters"><option value="">Any record</option><option value="frag">Fragments</option><option value="notag">No subject tags</option><option value="tsubj">Title names a subject</option><option value="perout">Period/date outlier</option><option value="medml">Notes inside Medium</option></select>
+  </div>
+  <div class="browse"><div><div class="pager"><span class="note" id="count"></span><span><button type="button" id="prev">Previous</button> <button type="button" id="next">Next</button></span></div>
+    <div class="list" id="list"></div></div>
+    <div class="card detail" id="detail"><p class="note">Pick an object to see its fields and how each is read.</p></div></div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="S">__SUMMARY__</script>
+<script src="semantic-map.js"></script>
+<script>
+/* Field survey: compute (for live API records) and render (shared). */
+const SV={};
+SV.shape=v=>v.replace(/[A-Z]/g,'A').replace(/[a-z]/g,'a').replace(/\d/g,'9').replace(/(A|a|9)\1+/g,'$1+').slice(0,40);
+SV.flatten=function(r){const out={};const put=(k,v)=>{if(v==null)return;(out[k]=out[k]||[]).push(v)};
+ for(const [k,v] of Object.entries(r)){
+  if(Array.isArray(v)){put(k+' (count)',v.length?String(v.length):'');
+   v.forEach(x=>{if(x&&typeof x==='object'){for(const [k2,v2] of Object.entries(x)){if(v2&&typeof v2==='object'&&!Array.isArray(v2)){for(const [k3,v3] of Object.entries(v2))put(`${k}[].${k2}.${k3}`,String(v3))}else put(`${k}[].${k2}`,v2==null?'':String(v2))}}else put(k+'[]',String(x??''))})}
+  else if(v&&typeof v==='object'){for(const [k2,v2] of Object.entries(v))put(`${k}.${k2}`,String(v2??''))}
+  else put(k,v==null?'':String(v))}
+ return out};
+SV.compute=function(recs){const N=recs.length,F=new Map();
+ for(const r of recs){const fl=SV.flatten(r);for(const [k,vs] of Object.entries(fl)){if(!F.has(k))F.set(k,{objs:0,vals:[]});const f=F.get(k);const filled=vs.filter(v=>String(v).trim()!=='');if(filled.length)f.objs++;f.vals.push(...filled)}}
+ const fields=[];for(const [k,f] of F){const vals=f.vals.map(String);const rec={field:k,filled:f.objs,empty:N-f.objs,values:vals.length};
+  if(vals.length){const vc=new Map();vals.forEach(v=>vc.set(v,(vc.get(v)||0)+1));const top=[...vc].sort((a,b)=>b[1]-a[1]);
+   const lens=vals.map(v=>v.length).sort((a,b)=>a-b);const sh=new Map();vals.forEach(v=>{const s=SV.shape(v);sh.set(s,(sh.get(s)||0)+1)});
+   const cnt=re=>vals.filter(v=>re.test(v)).length;
+   rec.distinct=vc.size;rec.distinct_norm=new Set(vals.map(v=>v.trim().toLowerCase().replace(/\s+/g,' '))).size;rec.singletons=top.filter(x=>x[1]===1).length;
+   rec.top=top.slice(0,12).map(([v,n])=>({v:v.replace(/\r/g,'␍').replace(/\n/g,'␊').slice(0,90),n}));rec.len={min:lens[0],median:lens[lens.length>>1],max:lens[lens.length-1]};
+   rec.shapes=[...sh].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([s,n])=>({s,n}));
+   rec.issues={'leading/trailing space':cnt(/^\s|\s$/),'double space':cnt(/  /),'line breaks':cnt(/[\r\n]/),'pipe-joined values':cnt(/\|/),'question mark':cnt(/\?/),'markup or entities':cnt(/<[a-zA-Z/]|&[a-z]+;/)};
+   if(cnt(/^-?\d+(\.\d+)?$/)>vals.length*.95){const nums=vals.map(Number).sort((a,b)=>a-b);rec.numeric={min:nums[0],median:nums[nums.length>>1],max:nums[nums.length-1]}}
+   if(cnt(/https?:/)>vals.length*.5){const fm=new Map();vals.forEach(v=>{const f=(v.match(/^(https?:\/\/[^/]+\/(?:[^/]+\/){0,2})/)||[,v.trim()?'(not a URL) '+v.slice(0,20):'(blank)'])[1];fm.set(f,(fm.get(f)||0)+1)});rec.url_forms=[...fm].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([f,n])=>({f,n}))}}
+  fields.push(rec)}
+ return{n:N,fields}};
+SV.render=function(el,S,filterEl){const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=n=>Number(n).toLocaleString('en-US');
+ const q=(filterEl&&filterEl.value||'').toLowerCase();const mode=(document.getElementById('svMode')||{}).value||'';
+ let rows=S.fields.filter(f=>!q||f.field.toLowerCase().includes(q));
+ if(mode==='empty')rows=rows.filter(f=>!f.filled);if(mode==='issues')rows=rows.filter(f=>f.issues&&Object.values(f.issues).some(Boolean));if(mode==='filled')rows=rows.filter(f=>f.filled);
+ el.innerHTML=rows.length?rows.map(f=>{const iss=f.issues?Object.entries(f.issues).filter(([,n])=>n):[];
+  const pct=S.n?100*f.filled/S.n:0;
+  return `<details class="sv"><summary><span class="svf">${esc(f.field)}</span><span class="svb"><i style="width:${pct.toFixed(1)}%"></i></span><span class="svn">${fmt(f.filled)}</span><span class="svn">${f.distinct!=null?fmt(f.distinct):'—'}</span><span class="svi">${iss.map(([k,n])=>`<span class="pill bad">${esc(k)} ${fmt(n)}</span>`).join('')}${f.distinct_norm!=null&&f.distinct_norm<f.distinct?`<span class="pill half">${fmt(f.distinct-f.distinct_norm)} case/space variants</span>`:''}${!f.filled?'<span class="pill">always empty</span>':''}</span></summary>
+  ${f.filled?`<div class="svd"><div><h4>Most frequent values</h4><table>${f.top.map(t=>`<tr><td>${esc(t.v)||'<span class="note">(blank)</span>'}</td><td class="r">${fmt(t.n)}</td></tr>`).join('')}</table></div>
+  <div><h4>Profile</h4><table><tr><td>Objects with a value</td><td class="r">${fmt(f.filled)} (${pct.toFixed(1)}%)</td></tr><tr><td>Distinct values</td><td class="r">${fmt(f.distinct)}</td></tr><tr><td>…after trimming, case and spaces</td><td class="r">${fmt(f.distinct_norm)}</td></tr><tr><td>Values used once</td><td class="r">${fmt(f.singletons)}</td></tr><tr><td>Length min / median / max</td><td class="r">${f.len.min} / ${f.len.median} / ${f.len.max}</td></tr>${f.numeric?`<tr><td>Numeric min / median / max</td><td class="r">${fmt(f.numeric.min)} / ${fmt(f.numeric.median)} / ${fmt(f.numeric.max)}</td></tr>`:''}</table>
+  <h4>Value shapes</h4><table>${f.shapes.map(s=>`<tr><td class="mono">${esc(s.s)}</td><td class="r">${fmt(s.n)}</td></tr>`).join('')}</table>
+  ${f.url_forms?`<h4>URL forms</h4><table>${f.url_forms.map(u=>`<tr><td class="mono">${esc(u.f)}</td><td class="r">${fmt(u.n)}</td></tr>`).join('')}</table>`:''}</div></div>`:''}</details>`}).join(''):'<div class="empty">No fields match.</div>';
+ const c=document.getElementById('svCount');if(c)c.textContent=`${rows.length} of ${S.fields.length} fields · ${fmt(S.n)} records`};
+
+{
+const S=JSON.parse(document.getElementById('S').textContent);
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US'),pc=(n,d=S.n)=>(100*n/d).toFixed(1)+'%';
+const V={exact:['Exact match','good'],ok:['Right term, found inside the name','good'],fragment:['Right shape, but a fragment typed as a whole object','half'],
+ 'less-specific-key-won':['A vaguer key won on table order','bad'],'part-or-other':['Matched a part or motif, not the object','bad'],
+ 'wrong-inside-word':['Matched inside another word','bad'],'wrong-reversed':['Short name found inside a key','bad'],none:['No term','none']};
+const MV={...V,fragment:['Right material; text notes fragments','good'],'less-specific-key-won':['Another listed material won on table order','half'],'part-or-other':['Matched a secondary word (e.g. alabaster in "Calcite (alabaster)")','half']};
+const col=k=>({good:'var(--right)',half:'var(--ochre)',bad:'var(--clay)',none:'var(--none)'})[k];
+const heroCol=k=>({good:'var(--right)',half:'var(--ochre)',bad:'var(--clay)',none:'var(--none)'})[k];
+const order=['exact','ok','fragment','less-specific-key-won','part-or-other','wrong-inside-word','wrong-reversed','none'];
+const nv=Object.fromEntries(S.objname_aat.map(r=>[r.v,r]));
+const bars=(el,rows,max)=>{max=max||Math.max(...rows.map(r=>r[1]));$(el).innerHTML=rows.map(([l,n,c])=>`<div class="bar"><span>${esc(l)}</span><span class="t"><i style="width:${(100*n/max).toFixed(2)}%;${c?'background:'+c:''}"></i></span><span class="n">${fmt(n)}</span></div>`).join('')};
+// hero
+$('hero').innerHTML=order.map(v=>{const n=nv[v]?.n||0;return `<div style="flex:${n} 0 0;background:${heroCol(V[v][1])}" title="${esc(V[v][0])}: ${fmt(n)}"></div>`}).join('');
+$('heroLegend').innerHTML=order.map(v=>`<div><span class="sw" style="background:${heroCol(V[v][1])}"></span><span>${esc(V[v][0])}</span><b>${fmt(nv[v]?.n||0)}</b></div>`).join('');
+const right=nv.exact.n+nv.ok.n,wrong=['less-specific-key-won','part-or-other','wrong-inside-word','wrong-reversed'].reduce((a,v)=>a+(nv[v]?.n||0),0);
+$('heroTitle').textContent=`${pc(S.type_any_current)} of object names get an AAT object-type term. About ${pc(right)} get the right one.`;
+$('heroLede').textContent=`A semantic audit of all ${fmt(S.n)} Egyptian Art records (Met department 10). It replays a simple AAT lookup on every object name and medium, and reads what the place, time, maker and subject fields say.`;
+$('heroFigs').innerHTML=[[pc(S.type_any_current),'get an object-type term'],[pc(right),'get the right term for the whole object'],[fmt(wrong),'get a wrong or vaguer term'],[pc(S.place.filled.Region),'have a findspot region']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+const snapDate=(S.snapshot||'').replace(/^Met Open Access CSV,?\s*/,'');
+$('restsOn').innerHTML=`The Met's Open Access CSV${snapDate?' ('+esc(snapDate)+')':''}, filtered to <code>Department = Egyptian Art</code>: ${fmt(S.n)} objects. The field survey and the vector space read the API snapshot instead, which adds images, measurements and the current state of each record.`;
+$('foot').innerHTML=`Source: Metropolitan Museum of Art Open Access CSV (CC0)${snapDate?', '+esc(snapDate):''}. Analysis: <code>analysis/analyze.py</code> and <code>analysis/survey.py</code>; page: <code>analysis/build_audit.py</code>. Constituent IDs and attribution fields are read from the CSV's pipe-joined columns; check them against API records before acting on them.`;
+// tabs
+const T=[['overview','Overview'],['object-types','Object types'],['materials','Materials'],['place','Place & time'],['dates','Dates & periods'],['makers','Makers'],['subjects','Subjects'],['profiles','By period'],['survey','Field survey'],['semantic-map','Semantic map'],['browse','Browse objects']];
+$('tabs').innerHTML=T.map(([id,l])=>`<a href="#${id}">${l}</a>`).join('');
+const show=()=>{const h=(location.hash||'#overview').slice(1),id=T.some(t=>t[0]===h)?h:'overview';
+ document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+id));
+ if(id==='dates')requestAnimationFrame(drawPeriods);if(id==='semantic-map')SM.draw();if(id==='survey')svGo();if(id==='browse')loadObjects()};
+const SVD=__SURVEY__;const svGo=()=>SV.render($('svList'),SVD,$('svQ'));$('svQ').addEventListener('input',svGo);$('svMode').addEventListener('change',svGo);SM.init({getRecords:async()=>{for(let t=0;!O&&t<100;t++){await Promise.resolve(loadObjects());if(!O)await new Promise(r=>setTimeout(r,300))}if(!O)return[];
+ return O.map(o=>({id:o[ix.id],title:o[ix.title],name:o[ix.name],medium:o[ix.medium],place:o[ix.place],period:o[ix.period],dynasty:o[ix.dynasty],reign:o[ix.reign],excavation:o[ix.excavation],date:o[ix.date],tags:o[ix.tags],prefix:o[ix.prefix],artist:o[ix.artist]}))},
+ onBrowse:t=>{$('q').value=t;location.hash='#browse';setTimeout(()=>{if(O){page=0;apply()}},60)}});
+addEventListener('hashchange',show);
+// overview
+const PL=S.place,TM=S.time,noTerm=nv.none?.n||0;
+$('todo').innerHTML=[
+ `<b>Replace the substring fallback in the AAT lookup.</b> It gives ${fmt(wrong)} object names a wrong or vaguer type, and does the same to materials.`,
+ `<b>Give the department's own object types a vocabulary.</b> ${fmt(noTerm)} object names (${pc(noTerm)}) reach no AAT term; the most common are ${S.shapes.top.filter(x=>!x.aat).slice(0,5).map(x=>esc(x.s)).join(', ')}.`,
+ `<b>Keep place and time as hierarchies.</b> ${fmt(PL.filled.Subregion)} objects name a site and ${fmt(PL.filled.Locus)} a locus inside it; ${fmt(TM.filled.Dynasty)} name a dynasty and ${fmt(TM.filled.Reign)} a reign. Each finer level only makes sense with the coarser ones.`,
+ `<b>Keep the qualifiers.</b> Date wording ("ca.", "or later"), findspot certainty ("Probably from", "Said to be from") and attribution prefixes (${S.attr_prefix_distinct_norm} distinct) change what a value means.`,
+ `<b>Expect different fields by period.</b> Which fields are filled depends sharply on the period and on whether the object comes from the Museum's own excavations; see the profiles.`].map(x=>`<li>${x}</li>`).join('');
+bars('fill',S.fill.map(f=>[f.f,f.n]),S.n);
+// object types
+$('nvTable').innerHTML='<thead><tr><th>Verdict</th><th class="r">Objects</th><th>Most common names → key chosen</th></tr></thead><tbody>'+order.map(v=>{const r=nv[v];if(!r)return'';return `<tr><td><span class="pill ${V[v][1]}">${esc(V[v][0])}</span></td><td class="r">${fmt(r.n)}</td><td>${r.ex.slice(0,5).map(e=>`${esc(e.term)} → <b>${esc(e.key)}</b> <span class="note">${fmt(e.n)}</span>`).join('<br>')||'<span class="note">—</span>'}</td></tr>`}).join('')+'</tbody>';
+const miss=S.shapes.top.filter(s=>!s.aat);
+$('shapes').innerHTML='<thead><tr><th>Shape</th><th class="r">Objects</th></tr></thead><tbody>'+miss.map(s=>`<tr><td>${esc(s.s)}</td><td class="r">${fmt(s.n)}</td></tr>`).join('')+'</tbody>';
+$('shapeStat').textContent=`${fmt(S.shapes.distinct)} distinct types; the table's keys match ${fmt(S.shape_in_table)} objects exactly after this clean-up.`;
+$('addTypes').textContent=`Add the department's own common types to the table: ${miss.slice(0,10).map(x=>x.s).join(', ')}.`;
+$('fragStat').textContent=`${fmt(S.fragment_n)} names (${pc(S.fragment_n)}) say "fragment".`;
+// materials
+const mvm=Object.fromEntries(S.medium_aat.map(r=>[r.v,r]));
+$('mvTable').innerHTML='<thead><tr><th>Verdict</th><th class="r">Objects</th><th>Examples → key</th></tr></thead><tbody>'+order.filter(v=>mvm[v]&&v!=='fragment').map(v=>{const r=mvm[v];return `<tr><td><span class="pill ${MV[v][1]}">${esc(MV[v][0])}</span></td><td class="r">${fmt(r.n)}</td><td>${r.ex.slice(0,4).map(e=>`${esc(e.term)} → <b>${esc(e.key)}</b> <span class="note">${fmt(e.n)}</span>`).join('<br>')||'—'}</td></tr>`}).join('')+'</tbody>';
+const M=S.medium;bars('medStruct',[['More than one material',M.compound],['Material plus a qualifier (quarry, colour, technique)',M.qualified],['Uncertain ("?", "or")',M.uncertain],['Catalogue notes inside the field',M.multiline]]);
+$('medParts').innerHTML='<thead><tr><th>Word</th><th class="r">Objects</th></tr></thead><tbody>'+M.parts_top_unmapped.map(p=>`<tr><td>${esc(p.p)}</td><td class="r">${fmt(p.n)}</td></tr>`).join('')+'</tbody>';
+// place and time
+const lvNames=['none','one level','two levels','three levels','four levels','five levels'];
+bars('placeLevels',Object.entries(PL.levels).map(([k,n])=>[lvNames[+k]||k+' levels',n]),S.n);
+bars('timeLevels',Object.entries(TM.levels).map(([k,n])=>[lvNames[+k]||k+' levels',n]),S.n);
+$('placeTitle').textContent=`${pc(PL.filled.Region)} of objects have a findspot, ${pc(TM.filled.Dynasty)} a dynasty`;
+$('placeNote').textContent=`Region (split at its comma: "Upper Egypt, Thebes"), Subregion and Locus. Gaps: ${Object.entries(PL.gaps).map(([k,n])=>`${fmt(n)} ${k}`).join('; ')}. ${fmt(Object.values(PL.uncertain).reduce((a,b)=>a+b,0))} values say "probably", "possibly", "or" or "?".`;
+$('timeNote').textContent=`Period, Dynasty, Reign. Gaps: ${Object.entries(TM.gaps).map(([k,n])=>`${fmt(n)} ${k}`).join('; ')}.`;
+const topTable=(cols,T)=>'<thead><tr><th>Field</th><th>Value</th><th class="r">Objects</th></tr></thead><tbody>'+cols.map(c=>T[c].slice(0,8).map((x,i)=>`<tr><td>${i?'':esc(c)}</td><td>${esc(x.v)}</td><td class="r">${fmt(x.n)}</td></tr>`).join('')).join('')+'</tbody>';
+$('placeTop').innerHTML=topTable(['Region','Subregion','Locus'],PL.top);$('timeTop').innerHTML=topTable(['Dynasty','Reign'],TM.top);
+const EX=S.excavation;bars('excav',EX.top.map(x=>[x.v,x.n]));$('excavNote').textContent=`${fmt(EX.filled)} objects (${pc(EX.filled)}) name an excavation; ${fmt(EX.mma)} come from the Museum's own. Seasons and years are removed here to group the excavations.`;
+bars('geoTypes',S.geo_types.map(x=>[x.v,x.n]));
+// dates
+bars('dateQ',S.date_quals.filter(q=>!q.q.startsWith('range')).map(q=>[q.q,q.n]),S.n);
+const D=S.date_checks;$('dateChecks').innerHTML=[['Begin date after end date',D.begin_after_end],['Begin and end both 0',D.zero_zero],['No text date',D.no_text_date],['Range wider than 500 years',D.span_over_500],['Dates far outside their period label',S.period_outliers],['Period labels, as written → after fixing spaces and case',`${S.period.raw_distinct} → ${S.period.norm_distinct}`],['Compound periods ("Archaic/Classical", "or")',S.period.compound]].map(([l,n])=>`<tr><td>${l}</td><td class="r">${typeof n==='number'?fmt(n):n}</td></tr>`).join('');
+const P=S.period_ranges;let pd=false;
+function drawPeriods(){const box=$('periodFig'),s=box.querySelector('svg'),W=s.clientWidth;if(!W)return;const narrow=W<520,L=narrow?120:210,rowH=Math.max(15,Math.min(22,520/P.length)),H=P.length*rowH+40;box.style.minHeight=H+'px';
+ const lo=-3300,hi=600,x=v=>L+(v-lo)/(hi-lo)*(W-L-12);let g='';
+ for(let y=-3000;y<=500;y+=500)g+=`<line x1="${x(y)}" x2="${x(y)}" y1="0" y2="${H-24}" stroke="var(--line)"/><text x="${x(y)}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mute)">${y<0?(-y)+' BCE':y===0?'0':y+' CE'}</text>`;
+ P.forEach((p,i)=>{const y=i*rowH+rowH/2+4,lab=narrow&&p.p.length>17?p.p.slice(0,16)+'…':p.p;
+  g+=`<text x="${L-8}" y="${y+4}" font-size="12" text-anchor="end" fill="var(--ink)">${esc(lab)}</text><line x1="${x(p.lo)}" x2="${x(p.hi)}" y1="${y}" y2="${y}" stroke="var(--clay)" stroke-width="1.5" opacity=".6"/><line x1="${x(p.med_b)}" x2="${Math.max(x(p.med_e),x(p.med_b)+3)}" y1="${y}" y2="${y}" stroke="var(--clay)" stroke-width="7" stroke-linecap="round"/>${p.out&&!narrow?`<text x="${Math.min(x(p.hi)+6,W-70)}" y="${y+4}" font-size="11" fill="var(--mute)">${p.out} outside</text>`:''}<title>${esc(p.p)}: ${fmt(p.n)} objects</title>`});
+ s.innerHTML=g;pd=true}
+const ro=new ResizeObserver(()=>{if($('dates').classList.contains('on'))drawPeriods()});ro.observe($('periodFig'));
+// makers
+const K=S.cid;$('makersTitle').textContent=`Makers are named for ${fmt(S.attr_n_objects)} objects (${pc(S.attr_n_objects)})`;
+$('cidText').innerHTML=`In this department's CSV, ${fmt(K.distinct_cid)} constituent IDs cover ${fmt(K.distinct_ulan)} ULAN identities. ${K.cids_multi_ulan?`${K.cids_multi_ulan} IDs are shared by more than one ULAN identity, covering ${fmt(K.attrs_under)} of ${fmt(S.attr_n)} attributions: a person keyed on the constituent ID would merge them. Check against the API in the diagnostics before relying on these IDs.`:`No constituent ID is shared by more than one ULAN identity.`} Most makers here are modern copyists, excavators and draughtsmen (facsimiles of tomb paintings, for instance), not ancient artists.`;
+$('cidTable').innerHTML='<thead><tr><th>Constituent ID</th><th class="r">Attributions</th><th class="r">ULAN identities</th><th>Painters under it</th></tr></thead><tbody>'+K.top.map(c=>`<tr><td class="mono">${esc(c.cid)}</td><td class="r">${fmt(c.n)}</td><td class="r">${c.ulans}</td><td>${c.names.map(esc).join(', ')}</td></tr>`).join('')+'</tbody>';
+bars('attrLevels',S.attr_levels.map(l=>[l.l,l.n]));
+const U=S.ulan;$('attrNote').textContent=`${S.attr_prefix_distinct_raw} raw prefix spellings, ${S.attr_prefix_distinct_norm} after fixing case and spaces. ${U.with_mixed_levels} ULAN identities carry objects at more than one level, covering ${fmt(U.objects_under_mixed)} objects; ${fmt(U.loose_attrs)} attributions are looser than "attributed to".`;
+$('ulanTable').innerHTML='<thead><tr><th>Maker</th><th class="r">Objects</th><th class="r">Looser</th><th>Levels</th></tr></thead><tbody>'+S.ulan_top.filter(u=>u.levels.length>1).slice(0,15).map(u=>`<tr><td>${esc(u.name)}<br><a class="mono" href="http://vocab.getty.edu/page/ulan/${esc(u.ulan)}">${esc(u.ulan)}</a></td><td class="r">${fmt(u.objs)}</td><td class="r">${fmt(u.loose)}</td><td>${u.levels.map(l=>`<span class="pill">${esc(l)}</span>`).join('')}</td></tr>`).join('')+'</tbody>';
+// subjects
+const vocabName={'vocab.getty.edu/page/aat/':'Getty AAT','vocab.getty.edu/page/ia/':'Getty Iconography Authority','vocab.getty.edu/page/ulan/':'Getty ULAN'};
+$('subjectsTitle').textContent=`${pc(S.n-S.tags.objects)} of objects have no subject terms`;
+$('tagFormsNote').textContent=`Each tag arrives with an AAT and a Wikidata link in the Met's data; ${fmt(S.tags.distinct)} distinct terms on ${fmt(S.tags.objects)} objects.`;
+$('tagForms').innerHTML='<thead><tr><th>Vocabulary</th><th>URL form</th><th class="r">Links</th></tr></thead><tbody>'+S.tag_url_forms.map(f=>`<tr><td>${esc(vocabName[f.form]||'Tag with no URL')}</td><td class="mono">${esc(f.form.trim()||'(blank)')}</td><td class="r">${fmt(f.n)}</td></tr>`).join('')+'</tbody>';
+const TS=S.title_subjects,TT=S.titles;
+$('titleEval').innerHTML=`<table><tr><td>Objects with subject tags</td><td class="r">${fmt(S.tags.objects)} (${pc(S.tags.objects)})</td></tr><tr><td>Distinct titles across ${fmt(S.n)} objects</td><td class="r">${fmt(TT.distinct)}</td></tr><tr><td>Untagged objects that are fragments</td><td class="r">${fmt(TT.untagged_frag)}</td></tr><tr><td>Untagged objects with a template title ("Faience fragment of a…")</td><td class="r">${fmt(TT.untagged_templated)}</td></tr><tr><td>Title matching against the Met's own tag terms, tested on tagged objects: precision</td><td class="r">${TS.precision}%</td></tr><tr><td>…recall</td><td class="r">${TS.recall}%</td></tr><tr><td>Untagged objects that gain a term</td><td class="r">${fmt(TS.untagged_gain)}</td></tr></table><p class="note">Titles name the object and often whose name it bears, rarely the scene. Subjects for untagged objects will have to come from images or from catalogue descriptions.</p>`;
+bars('gainTerms',TS.gain_terms.slice(0,15).map(t=>[t.t,t.n]));
+// profiles
+const PR=S.profile;$('heat').innerHTML=`<thead><tr><th>${esc(PR.group||'Group')}</th>`+'<th class="r">Objects</th>'+PR.fields.map(f=>`<th class="r">${esc(f.replace('Artist Display Name','Artist').replace('Object Wikidata URL','Wikidata'))}</th>`).join('')+'</tr></thead><tbody>'+PR.rows.map(r=>`<tr><td>${esc(r.c)}</td><td class="r">${fmt(r.n)}</td>${r.v.map(v=>`<td class="h" style="background:color-mix(in srgb,var(--clay) ${Math.round(v*.85)}%,transparent);color:${v>55?'#fff':'inherit'}">${v}%</td>`).join('')}</tr>`).join('')+'</tbody>';
+$('clsMulti').textContent='';
+// copy buttons
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.copy),csv=[...t.rows].map(r=>[...r.cells].map(c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(',')).join('\n');
+ const done=ok=>{b.textContent=ok?'Copied':'Copy failed';setTimeout(()=>b.textContent=b.dataset.copy==='shapes'?'Copy missing types as CSV':'Copy as CSV',1600)};
+ try{navigator.clipboard.writeText(csv).then(()=>done(true),()=>done(false))}catch(e){done(false)}}));
+// browse
+const C_=S.obj_cols,ix=Object.fromEntries(C_.map((c,i)=>[c,i]));let O=null,F=[],page=0,sel=null,loading=false;const PER=40;
+async function loadObjects(){if(O||loading)return;loading=true;$('prog').hidden=false;
+ try{const r=await fetch('objects.json');const rd=r.body.getReader();const parts=[];let got=0;const total=+r.headers.get('Content-Length')||8700000;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('prog').firstElementChild.style.width=Math.min(100,100*got/total)+'%';$('progText').textContent=`Loading objects: ${(got/1e6).toFixed(1)} MB`}
+  O=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));$('prog').hidden=true;$('progText').textContent='';setupFilters();apply()}
+ catch(e){$('progText').textContent='Could not load the object list.'}loading=false}
+function opts(el,label,vals,lab=v=>v){$(el).innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join('')}
+function setupFilters(){opts('fv','Any object-type verdict',order,v=>V[v][0]);opts('fl','Any attribution',S.attr_levels.map(l=>l.l));
+ const cls=[...new Set(O.map(o=>o[ix.period]))].filter(Boolean).sort();opts('fc','Any period',cls);
+ ['q','fv','fl','fc','fx'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{page=0;apply()}))}
+function apply(){const q=$('q').value.trim().toLowerCase(),v=$('fv').value,l=$('fl').value,c=$('fc').value,x=$('fx').value;
+ F=O.filter(o=>(!v||o[ix.nv]===v)&&(!l||o[ix.level]===l)&&(!c||o[ix.period]===c)&&
+  (!x||(x==='frag'&&o[ix.frag])||(x==='notag'&&!o[ix.tags].length)||(x==='tsubj'&&o[ix.titleSubj].length)||(x==='perout'&&o[ix.perOut])||(x==='medml'&&o[ix.medML]))&&
+  (!q||(o[ix.title]+' '+o[ix.name]+' '+o[ix.acc]+' '+o[ix.artist]+' '+o[ix.place]+' '+o[ix.dynasty]+' '+o[ix.reign]).toLowerCase().includes(q)));render()}
+function render(){const n=F.length,pages=Math.max(1,Math.ceil(n/PER));page=Math.min(page,pages-1);
+ $('count').textContent=`${fmt(n)} objects · page ${page+1} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+ $('list').innerHTML=F.slice(page*PER,page*PER+PER).map(o=>`<button type="button" data-id="${o[0]}" aria-pressed="${o[0]===sel}"><span>${esc(o[ix.title])}</span><small>${esc(o[ix.acc])} · ${esc(o[ix.name])} · <span class="pill ${V[o[ix.nv]][1]}">${esc(o[ix.nk]||'no term')}</span></small></button>`).join('')||'<p class="note" style="padding:14px">No objects match.</p>'}
+$('prev').addEventListener('click',()=>{page--;render()});$('next').addEventListener('click',()=>{page++;render()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=+b.dataset.id;render();detail(O.find(o=>o[0]===sel))});
+function detail(o){const f=k=>o[ix[k]],pills=(a,cls='')=>a.length?a.map(t=>`<span class="pill ${cls}">${esc(t)}</span>`).join(''):'<span class="note">none</span>';
+ const ts=f('titleSubj').filter(t=>!f('tags').includes(t));
+ $('detail').innerHTML=`<h3>${esc(f('title'))}</h3><dl>
+ <dt>Accession</dt><dd class="mono">${esc(f('acc'))}</dd>
+ <dt>Object name</dt><dd>${esc(f('name'))}</dd>
+ <dt>Type lookup</dt><dd><span class="pill ${V[f('nv')][1]}">${esc(V[f('nv')][0])}</span> ${f('nk')?'→ <b>'+esc(f('nk'))+'</b>':''}</dd>
+ <dt>Shape read</dt><dd>${esc(f('shape')||'—')}${f('frag')?' <span class="pill half">fragment</span>':''}</dd>
+ <dt>Medium</dt><dd>${esc(f('medium'))}<br><span class="pill ${MV[f('mv')][1]}">${esc(MV[f('mv')][0])}</span> ${f('mk')?'→ <b>'+esc(f('mk'))+'</b>':''}</dd>
+ <dt>Place</dt><dd>${f('placeLevels').map((c,i)=>`<span class="pill ${i?'half':'good'}">${esc(c)}</span>`).join(' › ')||'<span class="note">none</span>'}${f('excavation')?`<br><span class="note">${esc(f('excavation'))}</span>`:''}</dd>
+ <dt>Date</dt><dd>${esc(f('date')||'—')} <span class="note">stored ${f('b')} to ${f('e')}</span>${f('perOut')?' <span class="pill bad">outside its period</span>':''}</dd>
+ <dt>Period</dt><dd>${[f('period'),f('dynasty'),f('reign')].filter(Boolean).map((c,i)=>`<span class="pill ${i?'half':'good'}">${esc(c)}</span>`).join(' › ')||'—'}</dd>
+ <dt>Maker</dt><dd>${f('artist')?`${esc(f('prefix'))} ${esc(f('artist'))}<br><span class="pill">${esc(f('level'))}</span> ${f('ulan')?`<a class="mono" href="http://vocab.getty.edu/page/ulan/${esc(f('ulan'))}">ULAN ${esc(f('ulan'))}</a>`:''}`:'<span class="note">none</span>'}</dd>
+ <dt>Met subject tags</dt><dd>${pills(f('tags'),'good')}</dd>
+ <dt>Title adds</dt><dd>${pills(ts,'half')}</dd>
+ ${f('medML')?'<dt>Medium notes</dt><dd><span class="pill bad">catalogue notes inside Medium</span></dd>':''}
+ </dl><a href="https://www.metmuseum.org/art/collection/search/${f('id')}">Open at the Met</a>`}
+show();
+}
+</script>
+</body>
+</html>

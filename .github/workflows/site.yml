@@ -1,0 +1,58 @@
+# Builds the pages that read the Met's Open Access CSV: the front page (index.html), the metadata audit
+# (docs/semantic-analysis.html, docs/objects.json), and the diagnostics and live audit (their AAT tables).
+# Also looks the department's unmapped object types and materials up in the Getty AAT (analysis/aat_extend.py)
+# and records the concepts found in met_harvester/aat_extended.json.
+# Runs monthly, by hand (Actions -> Site -> Run workflow), and when the analysis changes.
+name: Site
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 3 * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/site.yml", "analysis/**", "met_harvester/**", "diagnostics/index.html", "diagnostics/static_backend.js", "diagnostics/build_static.py"]
+permissions:
+  contents: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install pandas numpy scikit-learn networkx pydantic requests
+      - name: Download the Met's Open Access CSV
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSfL -o analysis/MetObjects.csv https://media.githubusercontent.com/media/metmuseum/openaccess/master/MetObjects.csv
+          ls -la analysis/MetObjects.csv
+          D=$(gh api "repos/metmuseum/openaccess/commits?path=MetObjects.csv&per_page=1" --jq '.[0].commit.committer.date' | cut -c1-10)
+          echo "MET_SNAPSHOT=Met Open Access CSV, commit of $(date -d "$D" '+%-d %b %Y')" >> "$GITHUB_ENV"
+      - name: Analyse, then look up the department's own terms in the Getty AAT
+        run: |
+          python analysis/analyze.py > /dev/null
+          python analysis/aat_extend.py --max 120
+      - name: Analyse again with the new terms, and build the pages
+        run: |
+          python analysis/analyze.py > /dev/null
+          python analysis/survey.py > /dev/null
+          python analysis/site_data.py > /dev/null
+          python analysis/build_site.py
+          python analysis/build_audit.py
+          python diagnostics/build_static.py
+      - name: Commit if the pages changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html docs/semantic-analysis.html docs/objects.json docs/diagnostics.html docs/live.html met_harvester/aat_extended.json
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Site: rebuilt from the Open Access CSV ($MET_SNAPSHOT)"
+          git pull --rebase origin main
+          git push
