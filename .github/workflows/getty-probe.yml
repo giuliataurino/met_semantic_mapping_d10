@@ -1,4 +1,4 @@
-# Temporary: what Getty's SPARQL endpoint answers to a few query forms. Removed after use.
+# Temporary: what Getty's SPARQL endpoints hold for one AAT concept. Removed after use.
 name: Getty probe
 on:
   push:
@@ -9,18 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          Q1='select ?l where { <http://vocab.getty.edu/aat/300264092> <http://www.w3.org/2004/02/skos/core#prefLabel> ?l } limit 3'
-          Q2='PREFIX gvp: <http://vocab.getty.edu/ontology#>
-          PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
-          PREFIX aat: <http://vocab.getty.edu/aat/>
-          select ?l where { aat:300264092 gvp:prefLabelGVP/xl:literalForm ?l } limit 1'
-          for EP in https://vocab.getty.edu/sparql https://vocab.getty.edu/sparql.json https://data.getty.edu/vocab/sparql; do
-            for Q in "$Q1" "$Q2"; do
-              for ACC in "application/sparql-results+json" "*/*"; do
-                echo "=== $EP | $ACC | ${Q:0:40}"
-                curl -s -m 40 -G "$EP" -H "Accept: $ACC" --data-urlencode "query=$Q" -w '\nHTTP %{http_code} %{content_type}\n' | head -c 700; echo
-              done
-            done
-            echo "=== POST $EP"
-            curl -s -m 40 -X POST "$EP" -H "Accept: application/sparql-results+json" --data-urlencode "query=$Q1" -w '\nHTTP %{http_code}\n' | head -c 500; echo
+          for U in http://vocab.getty.edu/aat/300264092 https://vocab.getty.edu/aat/300264092 http://vocab.getty.edu/aat/300015363 https://vocab.getty.edu/aat/300015363; do
+            Q="select ?p ?o where { <$U> ?p ?o } limit 25"
+            echo "=== POST vocab.getty.edu/sparql  $U"
+            curl -s -m 60 -X POST https://vocab.getty.edu/sparql -H "Accept: application/sparql-results+json" --data-urlencode "query=$Q" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(' ',b['p']['value'],'|',b['o']['value'][:90]) for b in d['results']['bindings']]" 2>&1 | head -26
+            echo "=== GET data.getty.edu/vocab/sparql  $U"
+            curl -s -m 60 -G https://data.getty.edu/vocab/sparql -H "Accept: application/sparql-results+json" --data-urlencode "query=$Q" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(' ',b['p']['value'],'|',b['o']['value'][:90]) for b in d['results']['bindings']]" 2>&1 | head -26
           done
+          echo "=== labels containing scarab (vocab, POST)"
+          Q='select ?s ?p ?o where { ?s ?p ?o . filter(isLiteral(?o) && lcase(str(?o)) = "scarabs") } limit 10'
+          curl -s -m 90 -X POST https://vocab.getty.edu/sparql -H "Accept: application/sparql-results+json" --data-urlencode "query=$Q" | head -c 1500; echo
+          echo "=== same on data.getty.edu"
+          curl -s -m 90 -G https://data.getty.edu/vocab/sparql -H "Accept: application/sparql-results+json" --data-urlencode "query=$Q" | head -c 1500; echo
+          echo "=== JSON-LD record"
+          curl -s -m 60 -L https://vocab.getty.edu/aat/300015363.jsonld | head -c 1500; echo
+          curl -s -m 60 -L -H "Accept: application/json" https://vocab.getty.edu/aat/300015363 | head -c 800; echo
