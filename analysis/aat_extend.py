@@ -25,9 +25,22 @@ import requests
 
 HERE = Path(__file__).resolve().parent
 EXT = HERE.parent / "met_harvester" / "aat_extended.json"
-SPARQL = "https://vocab.getty.edu/sparql.json"
+ENDPOINTS = ["https://vocab.getty.edu/sparql", "https://vocab.getty.edu/sparql.json"]
+PREFIXES = """PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX gvp: <http://vocab.getty.edu/ontology#>
+PREFIX aat: <http://vocab.getty.edu/aat/>
+"""
+SPARQL = ENDPOINTS[0]
 FACET = {"object_types": "300264092", "materials": "300264091"}   # AAT Objects Facet, Materials Facet
-UA = {"User-Agent": "met_semantic_mapping_dept10 (https://github.com/giuliataurino/met_semantic_mapping_dept10)"}
+UA = {"User-Agent": "met_semantic_mapping_dept10 (https://github.com/giuliataurino/met_semantic_mapping_dept10)",
+      "Accept": "application/sparql-results+json"}
+
+
+def query(q: str) -> list[dict]:
+    r = requests.get(SPARQL, params={"query": PREFIXES + q}, headers=UA, timeout=60)
+    r.raise_for_status()
+    return r.json()["results"]["bindings"]
 
 
 def plurals(t: str) -> list[str]:
@@ -51,9 +64,7 @@ def ask(term: str, category: str) -> list[tuple[str, str]]:
     }} limit 10"""
     for k in range(3):
         try:
-            r = requests.get(SPARQL, params={"query": q}, headers=UA, timeout=60)
-            r.raise_for_status()
-            rows = r.json()["results"]["bindings"]
+            rows = query(q)
             return [(b["c"]["value"].rsplit("/", 1)[-1], b["pref"]["value"]) for b in rows]
         except Exception:
             if k == 2:
@@ -72,11 +83,20 @@ def main() -> None:
     want += [(x["p"], "materials", x["n"]) for x in S["medium"]["parts_top_unmapped"]]
     want = [(re.sub(r"\s*\(.*?\)", "", t).strip(), c, n) for t, c, n in want]
     want = [(t, c, n) for t, c, n in want if t and t not in ext and re.fullmatch(r"[a-z][a-z \-']*", t)][:a.max]
-    try:
-        requests.get(SPARQL, params={"query": "select * where {} limit 1"}, headers=UA, timeout=30).raise_for_status()
-    except Exception as e:
-        print(f"Getty SPARQL not reachable ({e}); aat_extended.json left as it is")
+    global SPARQL
+    errors = []
+    for ep in ENDPOINTS:   # the SKOS endpoint; Getty is moving the vocabularies to a new platform from autumn 2026
+        SPARQL = ep
+        try:
+            if query("select ?l where { aat:300264092 gvp:prefLabelGVP/xl:literalForm ?l } limit 1"):
+                break
+            errors.append(f"{ep}: no answer")
+        except Exception as e:
+            errors.append(f"{ep}: {e}")
+    else:
+        print("Getty SPARQL not reachable; aat_extended.json left as it is\n  " + "\n  ".join(errors))
         return
+    print(f"Getty SPARQL: {SPARQL}")
     unresolved = []
     for term, cat, n in want:
         try:
