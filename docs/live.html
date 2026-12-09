@@ -258,7 +258,7 @@ button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.ban
  <div class="card detail" id="detail"><p class="note">Pick a record to see its fields, how each is read, and the raw API JSON.</p></div></div></section>
 <section id="log"><h2>Run log and export</h2><div class="cols"><div class="card"><h3>Failed requests</h3><div class="scroll"><table id="errTable"></table></div></div>
  <div class="card"><h3>Export</h3><p>Results summary as JSON, one row per object as CSV, or every raw record as JSON lines (the same content the diagnostics tool caches).</p><div class="filters"><button type="button" id="dlSum">Summary JSON</button><button type="button" id="dlCsv">Objects CSV</button><button type="button" id="dlRaw">Raw records</button><button type="button" id="clearDb">Clear saved records</button></div><p class="note" id="dlNote"></p></div></div></section>
-<p class="note" style="margin-top:36px">Lookups use the AAT tables in <code>met_harvester/aat.py</code>, with this department's own terms checked against the Getty AAT. The Met Collection API is public and needs no key; keep the pace at or under the Met's stated limit of 80 requests a second.</p>
+<p class="note" style="margin-top:36px">Lookups use the AAT tables in <code>met_harvester/aat.py</code>. The Met Collection API is public and needs no key; keep the pace at or under the Met's stated limit of 80 requests a second.</p>
 </main>
 <script src="snapshot.js"></script>
 <script src="semantic-map.js"></script>

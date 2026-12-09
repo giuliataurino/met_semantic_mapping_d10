@@ -238,7 +238,7 @@ const FN={title:'Title',objectName:'Object name',medium:'Medium',period:'Period'
 bars('fieldBars',[...M.fields].sort((a,b)=>b.filled-a.filled).map(f=>[esc(FN[f.field]||f.field),f.filled,pc(f.filled,N),f.filled?'':'o']),N);
 bars('aatBars',[['Material (Medium) → AAT',M.aat.medium,pc(M.aat.medium,N)],['Object name → AAT',M.aat.objectName,pc(M.aat.objectName,N)],['Object → Wikidata item',L.object_wikidata,pc(L.object_wikidata,N)],
  ['Objects with subject tags',L.objects_with_tags,pc(L.objects_with_tags,N)],['Makers with a ULAN link',L.maker_ulan,`${fmt(L.maker_ulan)} of ${fmt(L.maker_any)}`]],N);
-$('aatNote').textContent=`${fmt(L.tags)} subject tags, each with its own AAT and Wikidata link. Object names and media are matched to AAT with the lookup tables in met_harvester/aat.py${M.aat.extended_terms?`, extended with ${fmt(M.aat.extended_terms)} terms of this department checked against the Getty AAT`:''}.`;
+$('aatNote').textContent=`${fmt(L.tags)} subject tags, each with its own AAT and Wikidata link. Object names and media are matched to AAT with the static lookup tables in met_harvester/aat.py.`;
 const lv=(o,names)=>Object.entries(o).map(([k,n])=>[names[+k],n]);
 bars('hist',[...lv(M.place_levels,['none','one level','two levels','three levels']).map(r=>['Place: '+r[0],r[1]]),...lv(M.time_levels,['none','one level','two levels','three levels']).map(r=>['Time: '+r[0],r[1]])],N);
 $('histNote').textContent=`Gaps in the hierarchies: ${Object.entries(M.gaps).filter(([k])=>k!=='no place at all').map(([k,n])=>`${fmt(n)} ${k}`).join(', ')}.`;
@@ -249,7 +249,7 @@ $('typeNote').textContent=`The most frequent object names without a term: ${D.un
 $('issues').innerHTML=[
  [`Culture and Classification are empty for all ${fmt(N)} objects`,`Where other departments say "what kind" and "whose", this one says "where" and "when". A semantic map of this department has to take its structure from place (region, site, locus, excavation) and time (period, dynasty, reign), not from culture or classification.`],
  [`${fmt(M.gaps['no place at all'])} objects (${pc(M.gaps['no place at all'],N)}) have no findspot`,`The rest carry Region, and most a site (Subregion) and often a locus inside it. Many come from the Museum's own excavations, so the excavation and its season are a reliable context key for the objects that have one.`],
- [`${fmt(V.none||0)} object names (${pc(V.none||0,N)}) reach no AAT term`,`The lookup tables were written for another collection. Scarabs, amulets, jar labels, sealings, shabtis and beads, the department's most common types, need terms of their own; the vocabulary step of the Actions looks them up in the Getty AAT.`],
+ [`${fmt(V.none||0)} object names (${pc(V.none||0,N)}) reach no AAT term`,`The lookup tables were written for another collection. Scarabs, amulets, jar labels, sealings, shabtis and beads, the department's most common types, need terms of their own before the lookup can type them.`],
  [`${fmt(D.cid.coll)} constituent IDs stand for more than one maker`,`Makers are rare here (${fmt(L.maker_any)} objects). ${D.cid.coll?`${fmt(D.cid.attrs)} attributions sit under a constituent ID that carries more than one ULAN identity.`:'No constituent ID carries more than one ULAN identity.'}`]
 ].map(([h,t])=>`<div class="issue"><b>${esc(h)}</b><p class="note" style="margin-top:4px">${esc(t)}</p></div>`).join('');
 // ---------- semantic mapping

@@ -1,7 +1,5 @@
 # Builds the pages that read the Met's Open Access CSV: the front page (index.html), the metadata audit
 # (docs/semantic-analysis.html, docs/objects.json), and the diagnostics and live audit (their AAT tables).
-# Also looks the department's unmapped object types and materials up in the Getty AAT (analysis/aat_extend.py)
-# and records the concepts found in met_harvester/aat_extended.json.
 # Runs monthly, by hand (Actions -> Site -> Run workflow), and when the analysis changes.
 name: Site
 on:
@@ -35,11 +33,7 @@ jobs:
           ls -la analysis/MetObjects.csv
           D=$(gh api "repos/metmuseum/openaccess/commits?path=MetObjects.csv&per_page=1" --jq '.[0].commit.committer.date' | cut -c1-10)
           echo "MET_SNAPSHOT=Met Open Access CSV, commit of $(date -d "$D" '+%-d %b %Y')" >> "$GITHUB_ENV"
-      - name: Analyse, then look up the department's own terms in the Getty AAT
-        run: |
-          python analysis/analyze.py > /dev/null
-          python analysis/aat_extend.py --max 120
-      - name: Analyse again with the new terms, and build the pages
+      - name: Analyse and build the pages
         run: |
           python analysis/analyze.py > /dev/null
           python analysis/survey.py > /dev/null
@@ -51,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html docs/semantic-analysis.html docs/objects.json docs/diagnostics.html docs/live.html met_harvester/aat_extended.json
+          git add index.html docs/semantic-analysis.html docs/objects.json docs/diagnostics.html docs/live.html
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -m "Site: rebuilt from the Open Access CSV ($MET_SNAPSHOT)"
           git pull --rebase origin main

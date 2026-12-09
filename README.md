@@ -29,7 +29,7 @@ The Met refuses requests made by web pages on other sites, so the pages read dat
 |---|---|---|
 | **Harvest Met records** ([`harvest.yml`](.github/workflows/harvest.yml)) | harvests department 10 from the Collection API (`analysis/fetch_api.py`), resuming from a cache | `docs/data/dept10/` |
 | **Vector space** ([`vector-space.yml`](.github/workflows/vector-space.yml)) | field survey and vector space on the snapshot, after each harvest | `docs/data/fields/`, `docs/data/vectors/` |
-| **Site** ([`site.yml`](.github/workflows/site.yml)) | downloads the Open Access CSV, looks the department's unmapped terms up in the Getty AAT, builds the front page, the audit and the diagnostics | `index.html`, `docs/semantic-analysis.html`, `docs/objects.json`, `met_harvester/aat_extended.json` |
+| **Site** ([`site.yml`](.github/workflows/site.yml)) | downloads the Open Access CSV, builds the front page, the audit and the diagnostics | `index.html`, `docs/semantic-analysis.html`, `docs/objects.json` |
 
 ## Run locally
 
@@ -55,15 +55,15 @@ make test
 ```
 analysis/        department.py (the department's fields and word lists), the CSV analysis (analyze.py, survey.py,
                  site_data.py), page builders (build_site.py, build_audit.py and their templates), the API harvest
-                 and snapshot, the field survey, the vector space, and aat_extend.py (Getty AAT lookups)
-met_harvester/   API client, record model, AAT tables (aat.py + aat_extended.json)
+                 and snapshot, the field survey and the vector space
+met_harvester/   API client, record model, AAT lookup tables (aat.py)
 diagnostics/     the diagnostics server and page, and the browser version's back end (static_backend.js)
 docs/            the GitHub Pages site and published data; docs/notes/ the project notes
 ```
 
 ## Notes
 [Department](docs/notes/DEPARTMENT.md) · [field survey](docs/notes/FIELD_SURVEY.md) ·
-[vector space](docs/notes/VECTOR_SPACE.md) · [vocabulary](docs/notes/VOCABULARY.md)
+[vector space](docs/notes/VECTOR_SPACE.md)
 
 The record model and the base AAT tables originally came from paa_graph_kb (MIT). The Met's data is CC0. Licence:
 GPL-3.0-or-later.

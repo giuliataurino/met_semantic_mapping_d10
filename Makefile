@@ -4,7 +4,7 @@
 PYTHON ?= python
 DEPT ?= 10
 
-.PHONY: help setup serve harvest snapshot survey vectors site vocab static test all
+.PHONY: help setup serve harvest snapshot survey vectors site static test all
 
 help:
 	@echo "make setup      install (pdm, or pip with requirements files)"
@@ -14,7 +14,6 @@ help:
 	@echo "make survey     field survey and documentation topology (docs/data/fields/survey.json)"
 	@echo "make vectors    build and test the vector space (docs/data/vectors; downloads two models)"
 	@echo "make site       rebuild the front page and the audit (index.html, docs/semantic-analysis.html) from analysis/out"
-	@echo "make vocab      look the department's unmapped terms up in the Getty AAT (met_harvester/aat_extended.json)"
 	@echo "make static     rebuild docs/diagnostics.html from diagnostics/index.html"
 	@echo "make test       run the tests"
 
@@ -39,9 +38,6 @@ vectors:
 site:
 	$(PYTHON) analysis/build_site.py
 	$(PYTHON) analysis/build_audit.py
-
-vocab:
-	$(PYTHON) analysis/aat_extend.py
 
 static:
 	$(PYTHON) diagnostics/build_static.py

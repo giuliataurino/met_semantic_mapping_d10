@@ -40,7 +40,7 @@ the dynasty test is easier than the site test for that reason.
 
 ## Next steps
 - Images: a CLIP facet joined at object level.
-- Vocabulary: AAT concepts for object names and media ([VOCABULARY.md](VOCABULARY.md)), places linked to the Getty
-  TGN or Pleiades, each embedded with its broader terms.
+- Vocabulary: controlled concepts for object names and media, each embedded with its broader terms, once the
+  department's own types have terms.
 - Domain model: fine-tune on pairs the department confirms (same tomb or locus, same excavation lot, same owner named
   in the object name).

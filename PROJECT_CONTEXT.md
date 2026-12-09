@@ -18,12 +18,12 @@ cross-collection discovery pipeline.
   before.
 - The metadata audit is built from `analysis/audit_template.html` by `analysis/build_audit.py`.
 - Vector space facets: what, subject, material, place, period, maker, time; tests on object type, dynasty, site, maker.
-- AAT: the base tables miss most Egyptian object names; `analysis/aat_extend.py` (Site Action) adds terms with a
-  single exact-label match in the Getty AAT to `met_harvester/aat_extended.json`.
+- AAT: the static lookup tables miss most Egyptian object names; the audit lists them. A Getty lookup was tried and
+  set aside (2026-12-09): no external vocabulary service is queried.
 - Browser storage: IndexedDB `met-live-audit-dept10`.
 
 ## Files
-`analysis/` (department.py, analyze.py, survey.py, site_data.py, build_site.py, build_audit.py, aat_extend.py,
+`analysis/` (department.py, analyze.py, survey.py, site_data.py, build_site.py, build_audit.py,
 fetch_api.py, publish_snapshot.py, field_survey.py, vector_space.py), `met_harvester/` (client, models, aat),
 `diagnostics/` (server.py, index.html, static_backend.js, build_static.py), `docs/` (pages, data, notes);
 Actions: harvest.yml, vector-space.yml, site.yml.

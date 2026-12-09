@@ -1,6 +1,5 @@
-"""Getty AAT lookup tables: term -> AAT concept ID, by category. The base tables were written for Greek and Roman
-material (originally from paa_graph_kb, MIT); aat_extended.json adds this department's own object types and
-materials, each looked up in the Getty AAT by analysis/aat_extend.py (run by the Site Action) and merged below.
+"""AAT lookup tables: term -> AAT concept ID, by category. Static tables written for Greek and Roman material
+(originally from paa_graph_kb, MIT), so most Egyptian object names find no term; the audit shows which.
 """
 
 from typing import Dict, Optional
@@ -210,16 +209,6 @@ CLASSIFICATIONS: Dict[str, str] = {
     "manuscripts": "300028569",  # manuscripts
     "books": "300028051",  # books
 }
-
-
-# this department's own terms, checked against the Getty AAT (analysis/aat_extend.py); the base tables win on conflict
-import json as _json  # noqa: E402
-from pathlib import Path as _Path  # noqa: E402
-
-_EXT = _Path(__file__).with_name("aat_extended.json")
-EXTENDED: Dict[str, dict] = _json.loads(_EXT.read_text(encoding="utf-8")) if _EXT.exists() else {}
-for _term, _e in EXTENDED.items():
-    {"object_types": OBJECT_TYPES, "materials": MATERIALS}[_e["category"]].setdefault(_term, _e["id"])
 
 
 def get_aat_uri(term: str, category: str = "all") -> Optional[str]:

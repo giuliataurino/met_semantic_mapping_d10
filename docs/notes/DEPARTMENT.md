@@ -24,7 +24,8 @@ What that changes, all set in [`analysis/department.py`](../../analysis/departme
   tests recover object type, dynasty and site.
 - **Word lists** for titles and media: Egyptian materials (faience, steatite, travertine, cartonnage ...) and
   representational types (shabti, scarab, stela, amulet, coffin ...).
-- **No staging graph and no Perseus**: the repository describes the Met's own data; vocabulary links are to the
-  Getty AAT and to the Met's own Wikidata and AAT tags.
+- **No staging graph**: the repository describes the Met's own data; vocabulary links are the static AAT lookup
+  tables and the Met's own Wikidata and AAT tags. Most Egyptian object names find no term in those tables (the
+  audit lists them); adding terms for the department's own types is left for later.
 - The browser pages keep records in an IndexedDB database of their own (`met-live-audit-dept10`), apart from other
   departments' sites on the same github.io origin.
