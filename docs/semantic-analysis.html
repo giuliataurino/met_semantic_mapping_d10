@@ -178,33 +178,34 @@ button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.ban
   <div class="todo"><ol id="todo"></ol></div>
   <div class="cols">
     <div class="card"><h3>How often each field is filled</h3><div class="bars" id="fill"></div>
-      <p class="note">Culture and Classification are empty for every object; place (region, site, locus), excavation and time (period, dynasty, reign) carry the description instead.</p></div>
+      <p class="note">Culture and Classification are empty for every object. Place (region, site, locus), excavation and time (period, dynasty, reign) are where this department records what other departments put in culture and classification.</p></div>
     <div class="card"><h3>What each finding rests on</h3>
       <p id="restsOn"></p>
-      <p>The AAT checks call the lookup tables in <code>met_harvester/aat.py</code> through a simple lookup: exact match, then the first key found inside the term. Each verdict shows what that lookup would record.</p></div>
+      <p>The AAT checks use the lookup tables in <code>met_harvester/aat.py</code> and a simple lookup: the whole term first, then the first table entry found inside it. Each result shows what that lookup would record.</p></div>
   </div>
 </section>
 
 <section id="object-types">
-  <h2>The lookup takes the first key it finds anywhere in the name</h2>
-  <p><code>get_aat_uri()</code> tries an exact match, then returns the first table key that is a substring of the term, or the term a substring of a key. Table order decides ties, so a name can pick up a key that sits inside another word, or a vaguer key that comes first in the table. The table below shows, for every verdict, the most common names and the key they get.</p>
-  <div class="card"><h3>Every object name, by what the lookup does with it</h3><div class="scroll"><table class="stack" id="nvTable"></table></div></div>
+  <h2>Object types</h2>
+  <p>How the lookup works: <code>get_aat_uri()</code> first looks for the whole name in the AAT table. If it is not there, it returns the first table entry that appears anywhere inside the name (or that contains the name), in the order of the table. A name can therefore pick up an entry that sits inside another word, or a broader entry that happens to come first. Most of this department's object names find no entry at all, because the table was written for Greek and Roman material. The table below gives the most common names for each result and the entry they get.</p>
+  <div class="card"><h3>What the lookup does with each object name</h3><div class="scroll"><table class="stack" id="nvTable"></table></div></div>
   <div class="cols">
-    <div class="card"><h3>Shapes still missing from the table</h3>
+    <div class="card"><h3>Types missing from the table</h3>
       <p class="note">Object names reduced to their type: "fragment" removed, text after a comma (owner, tomb, site) dropped, plurals made singular. <span id="shapeStat"></span></p>
       <div class="scroll"><table id="shapes"></table></div><button type="button" data-copy="shapes">Copy missing types as CSV</button></div>
     <div class="todo"><h3>What to change</h3><ul>
-      <li>Drop the substring fallback, or match on whole words and prefer the longest key.</li>
-      <li>Parse the name first: shape, then "fragment", then the rest. <span id="fragStat"></span></li>
-      <li>Record fragment status apart from the object type, so a relief fragment is not typed as a whole relief.</li>
+      <li>Stop matching parts of words: match whole words only, and prefer the longest matching term.</li>
+      <li>Split the name before looking it up: the type first, then "fragment", then the rest. <span id="fragStat"></span></li>
+      <li>Record that an object is a fragment separately from its type, so that a relief fragment is not typed as a whole relief.</li>
       <li id="addTypes">Add the department's own common types to the table.</li></ul></div>
   </div>
 </section>
 
 <section id="materials">
-  <h2>Material terms are mostly right, but compound media lose all but one material</h2>
+  <h2>Materials</h2>
+  <p>Most material terms the lookup returns are right. When the Medium field names more than one material, only one of them is kept.</p>
   <div class="cols">
-    <div class="card"><h3>Every medium, by what the lookup does with it</h3><div class="scroll"><table class="stack" id="mvTable"></table></div></div>
+    <div class="card"><h3>What the lookup does with each medium</h3><div class="scroll"><table class="stack" id="mvTable"></table></div></div>
     <div class="card"><h3>Structure inside the Medium field</h3><div class="bars" id="medStruct"></div>
       <p class="note">"Limestone, paint" names a second material; "Travertine (Egyptian alabaster)" gives a second name for the same one. Some Medium fields hold whole catalogue notes.</p></div>
   </div>
@@ -212,8 +213,9 @@ button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.ban
 </section>
 
 <section id="place">
-  <h2 id="placeTitle">Place and time come as hierarchies</h2>
-  <p>Egyptian Art records say where an object was found (Region, Subregion, Locus, often with the excavation) and when it was made (Period, Dynasty, Reign). Each finer level should come with the coarser ones; a mapping that keeps only one level, or splits them into unrelated fields, loses what makes them useful for grouping and for matching.</p>
+  <h2>Place and time</h2>
+  <p>Egyptian Art records say where an object was found (Region, Subregion, Locus, often with the excavation that found it) and when it was made (Period, Dynasty, Reign). Both have levels, from the general to the particular. A finer level only makes sense together with the coarser ones, so a mapping should keep the levels together.</p>
+  <p id="placeFinding"></p>
   <div class="cols">
     <div class="card"><h3>Place levels per object</h3><div class="bars" id="placeLevels"></div><p class="note" id="placeNote"></p></div>
     <div class="card"><h3>Time levels per object</h3><div class="bars" id="timeLevels"></div><p class="note" id="timeNote"></p></div>
@@ -224,23 +226,25 @@ button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.ban
   </div>
   <div class="cols">
     <div class="card"><h3>Excavations</h3><div class="bars" id="excav"></div><p class="note" id="excavNote"></p></div>
-    <div class="card"><h3>How the findspot is qualified</h3><div class="bars" id="geoTypes"></div><p class="note">"From", "Probably from", "Said to be from" change how much a findspot can be trusted; they belong with the place, not in a separate field nobody reads.</p></div>
+    <div class="card"><h3>How the findspot is qualified</h3><div class="bars" id="geoTypes"></div><p class="note">"From", "Probably from" and "Said to be from" say how certain the findspot is. That information should be kept with the place.</p></div>
   </div>
 </section>
 
 <section id="dates">
-  <h2>Dates are clean as numbers; the wording around them is what gets lost</h2>
+  <h2>Dates and periods</h2>
+  <p>The begin and end years are consistent and usable as numbers. What is lost when a date is stored only as two years is its wording: "ca.", "or later" and "?" change what a date means.</p>
   <div class="card"><h3>Period labels against the dates recorded under them</h3>
-    <p class="note">Each line spans the 5th percentile of begin dates to the 95th percentile of end dates; the thick part is the median begin to median end. Periods with at least 40 objects.</p>
+    <p class="note">Each line runs from the 5th percentile of the begin dates to the 95th percentile of the end dates of the objects with that period label; the thick part runs from the median begin date to the median end date. Periods with at least 40 objects.</p>
     <div class="fig" id="periodFig"><svg aria-label="Period ranges"></svg></div></div>
   <div class="cols">
-    <div class="card"><h3>Qualifiers in the Object Date text</h3><div class="bars" id="dateQ"></div><p class="note">These disappear when the date becomes two integers. "or later" and "?" change what a date means.</p></div>
+    <div class="card"><h3>Qualifiers in the Object Date text</h3><div class="bars" id="dateQ"></div><p class="note">How often each qualifier appears in the Object Date text. All of them are lost when the date is stored only as a begin and an end year.</p></div>
     <div class="card"><h3>Checks</h3><table id="dateChecks"></table></div>
   </div>
 </section>
 
 <section id="makers">
-  <h2 id="makersTitle">Makers</h2>
+  <h2>Makers</h2>
+  <p id="makersFinding"></p>
   <div class="todo"><p id="cidText"></p></div>
   <div class="card"><h3>Constituent IDs shared by different ULAN identities</h3><div class="scroll"><table class="stack" id="cidTable"></table></div></div>
   <div class="cols">
@@ -251,27 +255,29 @@ button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.ban
 </section>
 
 <section id="subjects">
-  <h2 id="subjectsTitle">Subject terms</h2>
+  <h2>Subject terms</h2>
+  <p id="subjectsFinding"></p>
   <div class="cols">
     <div class="card"><h3>Subject links by vocabulary</h3><table id="tagForms"></table>
       <p class="note" id="tagFormsNote"></p></div>
-    <div class="card"><h3>Can titles fill the gap?</h3><div id="titleEval"></div></div>
+    <div class="card"><h3>Could the titles supply subject terms?</h3><div id="titleEval"></div></div>
   </div>
   <div class="card"><h3>Terms titles would add to untagged objects</h3><div class="bars" id="gainTerms"></div></div>
 </section>
 
 <section id="profiles">
-  <h2>Completeness depends on the period</h2>
-  <p>Share of objects with each field filled, for the largest periods (Classification is empty in this department, so period is the grouping). A single validation shape across all of them will either miss gaps or flag normal absences.</p>
+  <h2>Completeness by period</h2>
+  <p>Share of objects with each field filled, for the largest periods. (Classification is empty in this department, so objects are grouped by period.) Field use differs a great deal between periods, so a single set of validation rules for all of them would either miss real gaps or report normal absences as errors.</p>
   <div class="card scroll"><table class="heat" id="heat"></table></div>
   <p class="note" id="clsMulti"></p>
 </section>
 
-<section id="survey"><h2>Every field, every value</h2><p>A content survey of every CSV field for the department: how often each is filled, how many distinct values it holds, what shapes those values take, and the problems found in them. Open a field to see its most frequent values.</p>
+<section id="survey"><h2>Every field, every value</h2>
+  <p>A survey of the content of every CSV field for the department: how often each is filled, how many distinct values it holds, what shapes those values take, and the problems found in them. Open a field to see its most frequent values.</p>
  <div class="filters"><input id="svQ" type="search" placeholder="Filter fields" aria-label="Filter fields"><select id="svMode" aria-label="Show"><option value="">All fields</option><option value="filled">Fields with values</option><option value="issues">Fields with problems</option><option value="empty">Always-empty fields</option></select></div>
  <p class="note" id="svCount"></p><div class="card"><div class="svh"><span>Field</span><span>Filled</span><span style="text-align:right">Objects</span><span style="text-align:right">Distinct</span><span>Problems found</span></div><div id="svList"></div></div></section>
 <section id="semantic-map"><h2>Semantic map of a description field</h2>
- <p>Each distinct value of the chosen field becomes a point. Values close together are close in meaning, as judged by a small language model that runs in your browser (MiniLM, downloaded once, about 23 MB). The spelling option needs no download: it groups values by shared letters and words instead of by meaning.</p>
+ <p>Each distinct value of the chosen field becomes a point on the map. Values that are close in meaning are placed close together. Meaning is judged by a small language model that runs in your browser (MiniLM, downloaded once, about 23 MB). The "spelling" option needs no download: it places values by the letters and words they share instead.</p>
  <div class="filters smctl">
   <label>Field<select id="smField"></select></label>
   <label>Similarity<select id="smBackend"><option value="minilm">Meaning (MiniLM)</option><option value="hash">Spelling (offline)</option></select></label>
@@ -297,7 +303,8 @@ button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.ban
  </div>
 </section>
 <section id="browse">
-  <h2>Every object, with what the audit reads in it</h2>
+  <h2>Browse the objects</h2>
+  <p>Pick an object to see its fields and how the audit reads each of them.</p>
   <div class="progress" id="prog" hidden><i></i></div><p class="note" id="progText"></p>
   <div class="filters">
     <input id="q" type="search" placeholder="Search title, name, accession, artist" aria-label="Search">
@@ -356,9 +363,9 @@ SV.render=function(el,S,filterEl){const esc=v=>String(v??'').replace(/[&<>"']/g,
 const S=JSON.parse(document.getElementById('S').textContent);
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US'),pc=(n,d=S.n)=>(100*n/d).toFixed(1)+'%';
-const V={exact:['Exact match','good'],ok:['Right term, found inside the name','good'],fragment:['Right shape, but a fragment typed as a whole object','half'],
- 'less-specific-key-won':['A vaguer key won on table order','bad'],'part-or-other':['Matched a part or motif, not the object','bad'],
- 'wrong-inside-word':['Matched inside another word','bad'],'wrong-reversed':['Short name found inside a key','bad'],none:['No term','none']};
+const V={exact:['Exact match','good'],ok:['Right term, found inside a longer name','good'],fragment:['Right type, but a fragment recorded as a whole object','half'],
+ 'less-specific-key-won':['A broader term, chosen because it comes first in the table','bad'],'part-or-other':['A part or decoration matched, not the object','bad'],
+ 'wrong-inside-word':['Matched inside another word','bad'],'wrong-reversed':['A short name matched inside a longer term','bad'],none:['No term','none']};
 const MV={...V,fragment:['Right material; text notes fragments','good'],'less-specific-key-won':['Another listed material won on table order','half'],'part-or-other':['Matched a secondary word (e.g. alabaster in "Calcite (alabaster)")','half']};
 const col=k=>({good:'var(--right)',half:'var(--ochre)',bad:'var(--clay)',none:'var(--none)'})[k];
 const heroCol=k=>({good:'var(--right)',half:'var(--ochre)',bad:'var(--clay)',none:'var(--none)'})[k];
@@ -369,8 +376,8 @@ const bars=(el,rows,max)=>{max=max||Math.max(...rows.map(r=>r[1]));$(el).innerHT
 $('hero').innerHTML=order.map(v=>{const n=nv[v]?.n||0;return `<div style="flex:${n} 0 0;background:${heroCol(V[v][1])}" title="${esc(V[v][0])}: ${fmt(n)}"></div>`}).join('');
 $('heroLegend').innerHTML=order.map(v=>`<div><span class="sw" style="background:${heroCol(V[v][1])}"></span><span>${esc(V[v][0])}</span><b>${fmt(nv[v]?.n||0)}</b></div>`).join('');
 const right=nv.exact.n+nv.ok.n,wrong=['less-specific-key-won','part-or-other','wrong-inside-word','wrong-reversed'].reduce((a,v)=>a+(nv[v]?.n||0),0);
-$('heroTitle').textContent=`${pc(S.type_any_current)} of object names get an AAT object-type term. About ${pc(right)} get the right one.`;
-$('heroLede').textContent=`A semantic audit of all ${fmt(S.n)} Egyptian Art records (Met department 10). It replays a simple AAT lookup on every object name and medium, and reads what the place, time, maker and subject fields say.`;
+$('heroTitle').textContent='Metadata audit: Egyptian Art (department 10)';
+$('heroLede').textContent=`This audit checks all ${fmt(S.n)} records of the department. It runs a simple AAT lookup on every object name and medium, and reports what the place, time, maker and subject fields contain. The main result: ${pc(S.type_any_current)} of object names get an object-type term from the lookup, and about ${pc(right)} get the right term for the whole object.`;
 $('heroFigs').innerHTML=[[pc(S.type_any_current),'get an object-type term'],[pc(right),'get the right term for the whole object'],[fmt(wrong),'get a wrong or vaguer term'],[pc(S.place.filled.Region),'have a findspot region']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 const snapDate=(S.snapshot||'').replace(/^Met Open Access CSV,?\s*/,'');
 $('restsOn').innerHTML=`The Met's Open Access CSV${snapDate?' ('+esc(snapDate)+')':''}, filtered to <code>Department = Egyptian Art</code>: ${fmt(S.n)} objects. The field survey and the vector space read the API snapshot instead, which adds images, measurements and the current state of each record.`;
@@ -389,11 +396,11 @@ addEventListener('hashchange',show);
 // overview
 const PL=S.place,TM=S.time,noTerm=nv.none?.n||0;
 $('todo').innerHTML=[
- `<b>Replace the substring fallback in the AAT lookup.</b> It gives ${fmt(wrong)} object names a wrong or vaguer type, and does the same to materials.`,
- `<b>Give the department's own object types a vocabulary.</b> ${fmt(noTerm)} object names (${pc(noTerm)}) reach no AAT term; the most common are ${S.shapes.top.filter(x=>!x.aat).slice(0,5).map(x=>esc(x.s)).join(', ')}.`,
- `<b>Keep place and time as hierarchies.</b> ${fmt(PL.filled.Subregion)} objects name a site and ${fmt(PL.filled.Locus)} a locus inside it; ${fmt(TM.filled.Dynasty)} name a dynasty and ${fmt(TM.filled.Reign)} a reign. Each finer level only makes sense with the coarser ones.`,
- `<b>Keep the qualifiers.</b> Date wording ("ca.", "or later"), findspot certainty ("Probably from", "Said to be from") and attribution prefixes (${S.attr_prefix_distinct_norm} distinct) change what a value means.`,
- `<b>Expect different fields by period.</b> Which fields are filled depends sharply on the period and on whether the object comes from the Museum's own excavations; see the profiles.`].map(x=>`<li>${x}</li>`).join('');
+ `<b>Stop the AAT lookup from matching parts of words.</b> It gives ${fmt(wrong)} object names a wrong or broader type, and does the same to materials.`,
+ `<b>Add the department's own object types to the vocabulary.</b> ${fmt(noTerm)} object names (${pc(noTerm)}) find no AAT term. The most common are ${S.shapes.top.filter(x=>!x.aat).slice(0,5).map(x=>esc(x.s)).join(', ')}.`,
+ `<b>Keep the levels of place and time together.</b> ${fmt(PL.filled.Subregion)} objects name a site and ${fmt(PL.filled.Locus)} a locus within it; ${fmt(TM.filled.Dynasty)} name a dynasty and ${fmt(TM.filled.Reign)} a reign. A site or a reign only makes sense together with its region or dynasty.`,
+ `<b>Keep the qualifiers.</b> Date wording ("ca.", "or later"), how certain the findspot is ("Probably from", "Said to be from") and the attribution wording (${S.attr_prefix_distinct_norm} distinct prefixes) change what a value means.`,
+ `<b>Write validation rules for each period.</b> Which fields are filled depends a great deal on the period, and on whether the object comes from the Museum's own excavations (see Completeness by period).`].map(x=>`<li>${x}</li>`).join('');
 bars('fill',S.fill.map(f=>[f.f,f.n]),S.n);
 // object types
 $('nvTable').innerHTML='<thead><tr><th>Verdict</th><th class="r">Objects</th><th>Most common names → key chosen</th></tr></thead><tbody>'+order.map(v=>{const r=nv[v];if(!r)return'';return `<tr><td><span class="pill ${V[v][1]}">${esc(V[v][0])}</span></td><td class="r">${fmt(r.n)}</td><td>${r.ex.slice(0,5).map(e=>`${esc(e.term)} → <b>${esc(e.key)}</b> <span class="note">${fmt(e.n)}</span>`).join('<br>')||'<span class="note">—</span>'}</td></tr>`}).join('')+'</tbody>';
@@ -411,7 +418,7 @@ $('medParts').innerHTML='<thead><tr><th>Word</th><th class="r">Objects</th></tr>
 const lvNames=['none','one level','two levels','three levels','four levels','five levels'];
 bars('placeLevels',Object.entries(PL.levels).map(([k,n])=>[lvNames[+k]||k+' levels',n]),S.n);
 bars('timeLevels',Object.entries(TM.levels).map(([k,n])=>[lvNames[+k]||k+' levels',n]),S.n);
-$('placeTitle').textContent=`${pc(PL.filled.Region)} of objects have a findspot, ${pc(TM.filled.Dynasty)} a dynasty`;
+$('placeFinding').textContent=`${pc(PL.filled.Region)} of objects have a findspot region and ${pc(TM.filled.Dynasty)} a dynasty.`;
 $('placeNote').textContent=`Region (split at its comma: "Upper Egypt, Thebes"), Subregion and Locus. Gaps: ${Object.entries(PL.gaps).map(([k,n])=>`${fmt(n)} ${k}`).join('; ')}. ${fmt(Object.values(PL.uncertain).reduce((a,b)=>a+b,0))} values say "probably", "possibly", "or" or "?".`;
 $('timeNote').textContent=`Period, Dynasty, Reign. Gaps: ${Object.entries(TM.gaps).map(([k,n])=>`${fmt(n)} ${k}`).join('; ')}.`;
 const topTable=(cols,T)=>'<thead><tr><th>Field</th><th>Value</th><th class="r">Objects</th></tr></thead><tbody>'+cols.map(c=>T[c].slice(0,8).map((x,i)=>`<tr><td>${i?'':esc(c)}</td><td>${esc(x.v)}</td><td class="r">${fmt(x.n)}</td></tr>`).join('')).join('')+'</tbody>';
@@ -430,15 +437,15 @@ function drawPeriods(){const box=$('periodFig'),s=box.querySelector('svg'),W=s.c
  s.innerHTML=g;pd=true}
 const ro=new ResizeObserver(()=>{if($('dates').classList.contains('on'))drawPeriods()});ro.observe($('periodFig'));
 // makers
-const K=S.cid;$('makersTitle').textContent=`Makers are named for ${fmt(S.attr_n_objects)} objects (${pc(S.attr_n_objects)})`;
-$('cidText').innerHTML=`In this department's CSV, ${fmt(K.distinct_cid)} constituent IDs cover ${fmt(K.distinct_ulan)} ULAN identities. ${K.cids_multi_ulan?`${K.cids_multi_ulan} IDs are shared by more than one ULAN identity, covering ${fmt(K.attrs_under)} of ${fmt(S.attr_n)} attributions: a person keyed on the constituent ID would merge them. Check against the API in the diagnostics before relying on these IDs.`:`No constituent ID is shared by more than one ULAN identity.`} Most makers here are modern copyists, excavators and draughtsmen (facsimiles of tomb paintings, for instance), not ancient artists.`;
+const K=S.cid;$('makersFinding').textContent=`A maker is named for ${fmt(S.attr_n_objects)} objects (${pc(S.attr_n_objects)}).`;
+$('cidText').innerHTML=`In this department's CSV, ${fmt(K.distinct_cid)} constituent IDs cover ${fmt(K.distinct_ulan)} ULAN identities. ${K.cids_multi_ulan?`${K.cids_multi_ulan} IDs are shared by more than one ULAN identity, covering ${fmt(K.attrs_under)} of ${fmt(S.attr_n)} attributions: a person keyed on the constituent ID would merge them. Check against the API in the diagnostics before relying on these IDs.`:`No constituent ID is shared by more than one ULAN identity.`} Most makers named here are modern copyists, excavators and draughtsmen (who made facsimiles of tomb paintings, for instance), not ancient artists.`;
 $('cidTable').innerHTML='<thead><tr><th>Constituent ID</th><th class="r">Attributions</th><th class="r">ULAN identities</th><th>Painters under it</th></tr></thead><tbody>'+K.top.map(c=>`<tr><td class="mono">${esc(c.cid)}</td><td class="r">${fmt(c.n)}</td><td class="r">${c.ulans}</td><td>${c.names.map(esc).join(', ')}</td></tr>`).join('')+'</tbody>';
 bars('attrLevels',S.attr_levels.map(l=>[l.l,l.n]));
 const U=S.ulan;$('attrNote').textContent=`${S.attr_prefix_distinct_raw} raw prefix spellings, ${S.attr_prefix_distinct_norm} after fixing case and spaces. ${U.with_mixed_levels} ULAN identities carry objects at more than one level, covering ${fmt(U.objects_under_mixed)} objects; ${fmt(U.loose_attrs)} attributions are looser than "attributed to".`;
 $('ulanTable').innerHTML='<thead><tr><th>Maker</th><th class="r">Objects</th><th class="r">Looser</th><th>Levels</th></tr></thead><tbody>'+S.ulan_top.filter(u=>u.levels.length>1).slice(0,15).map(u=>`<tr><td>${esc(u.name)}<br><a class="mono" href="http://vocab.getty.edu/page/ulan/${esc(u.ulan)}">${esc(u.ulan)}</a></td><td class="r">${fmt(u.objs)}</td><td class="r">${fmt(u.loose)}</td><td>${u.levels.map(l=>`<span class="pill">${esc(l)}</span>`).join('')}</td></tr>`).join('')+'</tbody>';
 // subjects
 const vocabName={'vocab.getty.edu/page/aat/':'Getty AAT','vocab.getty.edu/page/ia/':'Getty Iconography Authority','vocab.getty.edu/page/ulan/':'Getty ULAN'};
-$('subjectsTitle').textContent=`${pc(S.n-S.tags.objects)} of objects have no subject terms`;
+$('subjectsFinding').textContent=`${pc(S.n-S.tags.objects)} of objects have no subject terms. Their titles rarely name a subject that could be used instead.`;
 $('tagFormsNote').textContent=`Each tag arrives with an AAT and a Wikidata link in the Met's data; ${fmt(S.tags.distinct)} distinct terms on ${fmt(S.tags.objects)} objects.`;
 $('tagForms').innerHTML='<thead><tr><th>Vocabulary</th><th>URL form</th><th class="r">Links</th></tr></thead><tbody>'+S.tag_url_forms.map(f=>`<tr><td>${esc(vocabName[f.form]||'Tag with no URL')}</td><td class="mono">${esc(f.form.trim()||'(blank)')}</td><td class="r">${fmt(f.n)}</td></tr>`).join('')+'</tbody>';
 const TS=S.title_subjects,TT=S.titles;

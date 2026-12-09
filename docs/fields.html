@@ -114,26 +114,26 @@ nav.secnav a.l:hover{color:var(--ink)!important}nav.secnav a.totop{margin-left:a
 <header class="sitebar"><div class="sb-in"><a class="sb-brand" href="../index.html">Met Egyptian Art <span>· dept. 10</span></a><nav aria-label="Site"><a href="../index.html">Overview</a><a href="fields.html" aria-current="page">Fields</a><a href="semantic-analysis.html">Semantic analysis</a><a href="vector-space.html">Vector space</a><a href="diagnostics.html">Diagnostics</a><a href="live.html">Live audit</a><a href="index.html">All tools</a></nav></div></header>
 <header class="band"><div class="wrap">
  <h1>Which fields describe the objects</h1>
- <p class="lede">A survey of every field the Met Collection API returns for the department: how much of the department each one covers, which fields are documented together, and which descriptive fields are candidates for semantic mapping and for the department's vector space.</p>
+ <p class="lede">This page looks at every field the Met Collection API returns for the department: how many objects have a value in each, which fields tend to be filled together, and which of the descriptive fields are worth using for semantic mapping and for the vector space.</p>
  <div class="rfigs" id="figs"></div>
 </div></header>
 <nav class="top secnav" aria-label="On this page"><div class="in"><a class="l" href="#candidates">Candidate fields</a><a class="l" href="#coverage">Coverage by facet</a><a class="l" href="#topology">Documentation topology</a><a class="l" href="#gaps">What the API does not carry</a><a class="l totop" href="#top">↑ Top</a></div></nav>
 <main class="fmain">
  <section id="candidates"><p class="kicker">Part 1</p><h2>Candidate fields for semantic mapping</h2>
-  <p>Each field gets one role. <b>Core</b> fields describe the object and are filled almost everywhere, so they go into every object vector. <b>Supporting</b> fields describe it too but are sparse: they are embedded when present and never count against objects without them. Dates and sizes are <b>structured</b> (encoded as numbers), identifiers serve <b>exact</b> matching, authority URLs are <b>links</b> in the graph, and images are embedded on their own.</p>
+  <p>Each field is given one role. <b>Core</b> fields describe the object and are filled for almost every object, so every object's vector includes them. <b>Supporting</b> fields also describe the object but are often empty; they are used when present, and an object without them is not penalised. Dates and sizes are turned into numbers. Identifiers are used only to match records exactly, links to authority files (ULAN, Wikidata, AAT) become links in the graph, and images are handled separately.</p>
   <div class="fcands" id="cands"></div>
   <div class="fnote" id="titles"></div>
  </section>
- <section id="coverage"><p class="kicker">Part 2</p><h2>Coverage by facet</h2>
-  <p>All fields of the API, grouped by what they say about the object. Coverage is the share of the department's records with a value; "own value" is the share of filled records whose value no other object shares, a rough measure of how specific the field is.</p>
+ <section id="coverage"><p class="kicker">Part 2</p><h2>How often each field is filled</h2>
+  <p>All fields of the API, grouped by what they say about the object. <b>Coverage</b> is the share of the department's records that have a value. <b>Own value</b> is the share of filled records whose value no other object has; a high figure means the field says something specific about each object.</p>
   <div id="cov"></div>
  </section>
- <section id="topology"><p class="kicker">Part 3</p><h2>Documentation topology</h2>
-  <p>How documentation is distributed across the descriptive fields: which are filled together, how deep each record is, and how depth varies by period and by when the object came to the museum.</p>
+ <section id="topology"><p class="kicker">Part 3</p><h2>Which fields are filled together</h2>
+  <p>Which descriptive fields tend to be filled together, how many of them a typical record has, and how that number varies by period and by when the object came to the museum.</p>
   <div class="fgrid2">
-   <div class="fcard"><h3>Filled together</h3><p class="note">Share of objects with the column field among those with the row field. Dark cells: whenever the row is documented, so is the column.</p><div class="fheat" id="heat"></div></div>
-   <div class="fcard"><h3>Documentation depth</h3><p class="note">Number of descriptive fields filled per object.</p><div id="depth"></div>
-    <h3 style="margin-top:18px">Most common documentation profiles</h3><div id="profiles"></div></div>
+   <div class="fcard"><h3>Filled together</h3><p class="note">Each cell gives the share of objects with the row field that also have the column field. A dark cell means that when the row field is filled, the column field almost always is too.</p><div class="fheat" id="heat"></div></div>
+   <div class="fcard"><h3>Fields filled per object</h3><p class="note">Number of descriptive fields filled per object.</p><div id="depth"></div>
+    <h3 style="margin-top:18px">Most common combinations of filled fields</h3><div id="profiles"></div></div>
   </div>
   <div class="fgrid2">
    <div class="fcard"><h3>Depth by period</h3><div id="bycls"></div></div>
@@ -142,9 +142,9 @@ nav.secnav a.l:hover{color:var(--ink)!important}nav.secnav a.totop{margin-left:a
  </section>
  <section id="gaps"><p class="kicker">Part 4</p><h2>What the API does not carry</h2>
   <div class="fcols">
-   <p><b>Findspot and geography.</b> The ten geography fields (city, region, excavation, locus and the rest) are empty for every object of the department in the API, although many objects have a known findspot (Cyprus for the Cesnola collection, for example).</p>
-   <p><b>Provenance and exhibition history.</b> The object pages on metmuseum.org show provenance, exhibition history and references, but the API returns none of them. For this department, much of what provenance would say is in the excavation and findspot fields, which the API does return.</p>
-   <p><b>Inscriptions, iconography and attribution history.</b> Subject tags cover a quarter of the objects; inscriptions, iconographic descriptions and the history of attributions (with Beazley Archive numbers for vases) are not in the API.</p>
+   <p><b>Findspot and geography.</b> Unlike most departments, Egyptian Art fills its geography fields: in the Open Access CSV, 71% of objects have a region, 68% a site (Subregion), 60% an excavation and 27% a locus. City is never used. The findspot is the field's own value for objects from the Museum's excavations; for purchased objects it is often only "From Egypt" or a region.</p>
+   <p><b>Provenance and exhibition history.</b> The object pages on metmuseum.org show provenance, exhibition history and references, but the API returns none of them. For objects from the Museum's excavations, the excavation and findspot fields cover much of what a provenance would say. For objects bought or given later, the chain of owners is only on the website.</p>
+   <p><b>Inscriptions and names.</b> Subject tags cover about one object in six. There is no field for inscriptions: a royal or private name on a scarab, stela or shabti appears only inside the title or object name ("Scarab Inscribed for Thutmose III", "Shabti of Henettawy"), so it has to be read out of the text. Fewer than 2% of objects name a maker; most are modern copyists.</p>
   </div>
  </section>
 </main>

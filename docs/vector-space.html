@@ -114,38 +114,38 @@ nav.secnav a.l:hover{color:var(--ink)!important}nav.secnav a.totop{margin-left:a
 <header class="sitebar"><div class="sb-in"><a class="sb-brand" href="../index.html">Met Egyptian Art <span>· dept. 10</span></a><nav aria-label="Site"><a href="../index.html">Overview</a><a href="fields.html">Fields</a><a href="semantic-analysis.html">Semantic analysis</a><a href="vector-space.html" aria-current="page">Vector space</a><a href="diagnostics.html">Diagnostics</a><a href="live.html">Live audit</a><a href="index.html">All tools</a></nav></div></header>
 <header class="band"><div class="wrap">
  <h1>A vector space for the department</h1>
- <p class="lede">A proposal for embedding the department's objects so that nearness means "alike in what, subject, material, place, period and date", tested on the department itself. Culture and Classification are empty in this department, so place (region, site, locus, excavation) and time (period, dynasty, reign) take their part. Each facet is embedded on its own and joined at the end, so every part of the space can be explained and reweighted.</p>
+ <p class="lede">A proposal for turning each object's description into numbers, so that objects close together are alike in type, subject, material, place, period and date. It is tested on the department itself. Culture and Classification are empty in this department, so place (region, site, locus, excavation) and time (period, dynasty, reign) are used instead. Each kind of information (a facet) is turned into numbers separately and the parts are joined at the end, so you can see why two objects are close and change how much each part counts.</p>
  <div class="rfigs" id="figs"></div>
 </div></header>
 <nav class="top secnav" aria-label="On this page"><div class="in"><a class="l" href="#proposal">Proposal</a><a class="l" href="#tests">Tests</a><a class="l" href="#facets">What each facet adds</a><a class="l" href="#map">Map</a><a class="l" href="#next">Next steps</a><a class="l totop" href="#top">↑ Top</a></div></nav>
 <main class="fmain">
- <section id="proposal"><p class="kicker">Part 1</p><h2>Proposal: a faceted space</h2>
-  <p>The <a href="fields.html">field survey</a> picks the descriptive fields; each becomes a facet with its own encoder. An object's vector is the concatenation of its facet vectors, each normalised and scaled by the square root of its weight, so the cosine of two objects is the weighted mean of their facet similarities. A facet an object lacks is zero: it neither helps nor hurts.</p>
+ <section id="proposal"><p class="kicker">Part 1</p><h2>Proposal: one part per facet</h2>
+  <p>The <a href="fields.html">field survey</a> chooses the descriptive fields, and each one becomes a facet. Each facet value is turned into a list of numbers (a vector) by a text model. An object's vector is its facet vectors placed end to end, each scaled to its weight. The similarity of two objects is then the weighted average of their similarities facet by facet. If an object has no value for a facet, that part is left at zero and does not affect its similarity to anything.</p>
   <table class="ftab vtab"><thead><tr><th>Facet</th><th>Fields</th><th>Encoder</th><th class="r">Weight</th><th>Coverage</th></tr></thead><tbody id="ftable"></tbody></table>
   <div class="fcols">
-   <p><b>Why facets, not one sentence.</b> One sentence per object lets frequent words (faience, fragment) dominate, and it cannot be explained: you cannot tell whether two objects are close for their shape, their subject or their date. Facets keep each kind of likeness separate, can be reweighted for a task (iconography versus findspot), and embed only a few thousand distinct values, not every record.</p>
-   <p><b>Time as numbers.</b> Dates are encoded as a bank of Gaussian bumps from 7000 BCE to 700 CE, finer after the Bronze Age, so an object of ca. 1390–1352 BCE is close to one dated "reign of Amenhotep III" and far from one of the Ramesside period, which words alone get wrong.</p>
-   <p><b>Kept outside the space.</b> Identifiers (object ID, accession number) are for exact matching; authority links (ULAN, Wikidata, AAT) are graph edges; images get their own CLIP space, joined at object level; credit line and accession year describe acquisition, not the object.</p>
+   <p><b>Why separate facets rather than one sentence per object.</b> One sentence per object lets frequent words (faience, fragment) dominate, and the result is hard to explain: you cannot tell whether two objects are close because of their shape, their subject or their date. Separate facets keep each kind of likeness apart, can be weighted differently for different questions (iconography versus findspot), and only the few thousand distinct values need to be encoded, not every record.</p>
+   <p><b>Dates as numbers.</b> Each date range is described by how much it overlaps a series of bands from 7000 BCE to 700 CE (narrower bands after the Bronze Age). Two objects with overlapping dates therefore get similar numbers, so an object of ca. 1390–1352 BCE is close to one dated "reign of Amenhotep III" and far from one of the Ramesside period, which a text model reading the date as words gets wrong.</p>
+   <p><b>Fields kept out of the space.</b> Identifiers (object ID, accession number) are only for matching records exactly. Links to ULAN, Wikidata and AAT become links in the graph. Images are compared separately with CLIP, a model that places pictures and text in the same space, and the two can be combined per object. Credit line and accession year describe how the Museum acquired the object, not the object itself.</p>
   </div>
  </section>
  <section id="tests"><p class="kicker">Part 2</p><h2>Tests on the department</h2>
-  <p>Each test hides one facet and asks the space to recover it from the others: the label most common among an object's 10 nearest neighbours should be its own object type, dynasty or site, and its neighbours should share its maker. This is a counterfactual test: what the space would know about an object if that field had never been recorded.</p>
+  <p>Each test leaves one facet out and checks whether the other facets are enough to recover it: the label most common among an object's 10 nearest neighbours should be its own object type, dynasty or site, and its neighbours should share its maker. In other words, the test shows what the space would still know about an object if that field had never been filled.</p>
   <div id="results"><p class="note">The tests run in the repository's <b>Vector space</b> GitHub Action; results appear here after its first run.</p></div>
  </section>
  <section id="facets"><p class="kicker">Part 3</p><h2>What each facet adds</h2>
-  <p>Remove one facet and see how many of an object's 10 nearest neighbours change (among objects that have that facet). A large change means the facet shapes the space; a small one means the other facets already say the same thing.</p>
+  <p>For each facet, the facet is removed and we count how many of an object's 10 nearest neighbours change (counting only objects that have that facet). A large change means the facet matters; a small one means the other facets already carry the same information.</p>
   <div id="ablation"></div>
  </section>
  <section id="map"><p class="kicker">Part 4</p><h2>The department in the proposed space</h2>
-  <p class="note">A 2D projection (UMAP) of every object. Hover a point for the object; click to open it on metmuseum.org. Scroll to zoom, drag to pan. <label>Colour by <select id="vcol"><option value="4">object type</option><option value="5">site</option><option value="6">dynasty</option></select></label></p>
+  <p class="note">Every object placed on a flat map with UMAP, a method that keeps objects that are close in the full space close on the map. Hover over a point to see the object; click to open it on metmuseum.org. Scroll to zoom, drag to pan. <label>Colour by <select id="vcol"><option value="4">object type</option><option value="5">site</option><option value="6">dynasty</option></select></label></p>
   <div class="vmapwrap"><canvas id="vmap"></canvas><div class="vtip" id="vtip" hidden></div></div>
   <div class="vleg" id="vleg"></div>
  </section>
  <section id="next"><p class="kicker">Part 5</p><h2>Next steps</h2>
   <div class="fcols">
-   <p><b>Images.</b> Add a CLIP facet from the department's images, joined at object level, so that "looks alike" and "described alike" can be weighed together.</p>
-   <p><b>Vocabulary.</b> Link free-text medium and object name to controlled concepts (AAT) and embed each concept with its broader terms, so that "shabti" sits near "funerary figures" even when no other shabti is near; the department's own types (scarab, amulet, jar label, sealing, shabti) need terms first.</p>
-   <p><b>Domain model.</b> Fine-tune the text encoder on pairs the department already confirms (same tomb or locus, same excavation lot, same owner named in the object name), and compare it with the general models tested here.</p>
+   <p><b>Images.</b> Add a CLIP facet from the department's images, combined per object, so that visual likeness and descriptive likeness can be weighed together.</p>
+   <p><b>Vocabulary.</b> Link free-text medium and object name to AAT concepts and use each concept with its broader terms, so that "shabti" sits near "funerary figures" even when no other shabti is near; the department's own types (scarab, amulet, jar label, sealing, shabti) need terms first.</p>
+   <p><b>Domain model.</b> Train the text model further on pairs of objects the department already confirms (same tomb or locus, same excavation lot, same owner named in the object name), and compare it with the general-purpose models tested here.</p>
   </div>
  </section>
 </main>

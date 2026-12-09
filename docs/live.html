@@ -169,7 +169,7 @@ button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.ban
 <header class="sitebar"><div class="sb-in"><a class="sb-brand" href="../index.html">Met Egyptian Art <span>· dept. 10</span></a><nav aria-label="Site"><a href="../index.html">Overview</a><a href="fields.html">Fields</a><a href="semantic-analysis.html">Semantic analysis</a><a href="vector-space.html">Vector space</a><a href="diagnostics.html">Diagnostics</a><a href="live.html" aria-current="page">Live audit</a><a href="index.html">All tools</a></nav></div></header>
 <header class="frieze">
  <div class="wrap">
-  <h1>Live semantic audit of a Met department, straight from the Collection API</h1>
+  <h1>Semantic audit of a Met department from the Collection API</h1>
   <p>Lists every object in the department, fetches each record from <code>collectionapi.metmuseum.org</code>, and reads what its fields say: object type and material against the AAT lookup tables, attribution level, place and time levels, dates, constituent identity, subject links, images, measurements and geography. Records are kept in this browser, so a second run only fetches what is new.</p>
   <div class="controls">
    <label>Department<select id="dept"><option value="10">10 · Egyptian Art</option></select></label>
@@ -317,9 +317,9 @@ function verdict(term,d){if(!term)return['none',''];const [how,k]=lookup(term,d)
  const hp=headPhrase(term);if(Object.keys(d).some(o=>o!==k&&word(o,hp,true)))return['less-specific-key-won',k];
  if(!word(k,hp)){if(hp.trim()==='fragment'&&t.includes(k))return['fragment',k];return['part-or-other',k]}
  if(t.includes('fragment'))return['fragment',k];return['ok',k]}
-const V={exact:['Exact match','good'],ok:['Right term, found inside the name','good'],fragment:['Right shape, fragment typed as a whole object','half'],
- 'less-specific-key-won':['A vaguer key won on table order','bad'],'part-or-other':['Matched a part or motif, not the object','bad'],
- 'wrong-inside-word':['Matched inside another word','bad'],'wrong-reversed':['Short name found inside a key','bad'],none:['No term','none']};
+const V={exact:['Exact match','good'],ok:['Right term, found inside a longer name','good'],fragment:['Right shape, fragment typed as a whole object','half'],
+ 'less-specific-key-won':['A broader term, chosen because it comes first in the table','bad'],'part-or-other':['A part or decoration matched, not the object','bad'],
+ 'wrong-inside-word':['Matched inside another word','bad'],'wrong-reversed':['A short name matched inside a longer term','bad'],none:['No term','none']};
 const MV={...V,'less-specific-key-won':['Another listed material won on table order','half'],'part-or-other':['Matched a secondary word','half']};
 const ORDER=['exact','ok','fragment','less-specific-key-won','part-or-other','wrong-inside-word','wrong-reversed','none'];
 const LEVELS=[['copy / adaptation',/\b(copy|adaptation|original|pose)\b/],['workshop / circle / group',/\b(workshop|circle|group|class)\b/],['follower / school',/\b(follower|followers|school)\b/],['manner of',/\bmanner\b/],
