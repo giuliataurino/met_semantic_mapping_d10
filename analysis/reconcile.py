@@ -438,7 +438,7 @@ def main() -> None:
                          wikidata=m["wikidata"], ulan=m["ulan"] or info.get("ulan", ""), label=info.get("label", ""),
                          description=info.get("description", ""))
             else:
-                wd, status, why, cands = choose_wikidata(svc, kind, v, (overrides.get(kind) or {}).get(v))
+                wd, status, why, cands = choose_wikidata(svc, kind, v, (overrides.get(kind) or {}).get(v) if isinstance(overrides.get(kind), dict) else None)
                 e.update(status=status, reason=why, candidates=cands)
                 if wd and status != "none":
                     e.update(wikidata=wd["id"], label=wd.get("label", ""), description=wd.get("description", ""))

@@ -1,1 +1,1 @@
-{"_note": "Corrections to the reconciliation: kind -> the Met value -> Wikidata item, e.g. {\"site\": {\"Lisht North\": \"Q1065435\"}}. Kinds: site, region, period, dynasty, ruler, type, material, maker."}
+{"_note": "Corrections to the reconciliation: kind -> the value as the Met writes it -> the Wikidata item to use, e.g. {\"site\": {\"Lisht North\": \"Q<number>\"}}. Kinds: site, region, period, dynasty, ruler, type, material, maker."}
