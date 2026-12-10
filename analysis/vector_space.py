@@ -25,6 +25,12 @@ has to recover it from the other facets: a counterfactual test of what each face
   space with all-MiniLM-L6-v2, and the faceted space with BAAI/bge-small-en-v1.5.
   Ablation: for each facet, how much the 10 nearest neighbours change when that facet is removed (1 - overlap).
 
+With vocabulary terms (when docs/data/reconciled/entities.json exists, from analysis/reconcile.py): a fourth space,
+the faceted space with bge-small, in which each facet also carries the standard terms its values were matched to:
+the AAT term and two broader terms for the object type and each material, the Wikidata names of the site and
+region with the TGN broader places, and the Wikidata names of the period, dynasties and rulers. A test that hides
+a facet hides its terms too.
+
 Writes docs/data/vectors/evaluation.json and map.json.gz (a 2D UMAP of the proposed space, for the page).
 
     python analysis/vector_space.py [--sample 3000]
@@ -80,6 +86,36 @@ def facets(r: dict) -> dict[str, str]:
     }
 
 
+GOOD = ("matched", "broader", "met")
+
+
+def load_terms() -> dict | None:
+    """value -> standard terms, by kind, from the reconciliation (None if it has not run)."""
+    f = ROOT / "docs" / "data" / "reconciled" / "entities.json"
+    if not f.exists():
+        return None
+    out = {}
+    for kind, k in json.loads(f.read_text())["kinds"].items():
+        m = {}
+        for e in k["entities"]:
+            if e["status"] not in GOOD:
+                continue
+            if e.get("aat_label"):
+                m[e["value"]] = " > ".join([e["aat_label"], *e.get("aat_broader", [])[:2]])
+            elif e.get("label"):
+                m[e["value"]] = " > ".join([e["label"], *e.get("tgn_broader", [])[:2]])
+        out[kind] = m
+    return out
+
+
+def with_terms(r: dict, f: dict, terms: dict) -> dict:
+    from reconcile import values_of
+    t = lambda kind: "; ".join(dict.fromkeys(terms[kind][v] for v in values_of(kind, r) if v in terms.get(kind, {})))
+    add = {"what": t("type"), "material": t("material"), "place": "; ".join(x for x in (t("site"), t("region")) if x),
+           "period": "; ".join(x for x in (t("dynasty"), t("period"), t("ruler")) if x), "maker": t("maker")}
+    return {k: (f[k] + (" | " + add[k] if add.get(k) else "")) if f[k] or add.get(k) else "" for k in f}
+
+
 def type_head(name: str) -> str:
     """The object name's head: "Shabti, worker, Nauny" -> shabti; "Relief fragment, tomb of Meketre" -> relief fragment."""
     h = re.split(r"[,;(]", (name or "").lower())[0].strip()
@@ -119,6 +155,11 @@ def main() -> None:
     recs = list(records())
     n = len(recs)
     F = [facets(r) for r in recs]
+    terms = load_terms()
+    F2 = [with_terms(r, f, terms) for r, f in zip(recs, F)] if terms else None
+    if terms:
+        print("vocabulary terms:", {k: len(v) for k, v in terms.items()},
+              {f: round(sum(1 for x, y in zip(F, F2) if x[f] != y[f]) / n, 3) for f in F[0]}, flush=True)
     T = np.stack([time_vec(r.get("objectBeginDate"), r.get("objectEndDate")) for r in recs])
     def combined(drop=()):  # the whole description in one sentence, without the fields under test
         keys = [k for k in ("title", "objectName", "medium", *PLACE_API, "excavation", *TIME_API, "tags") if k not in drop]
@@ -148,17 +189,20 @@ def main() -> None:
         model = SentenceTransformer(mname)
         enc = lambda xs: model.encode(xs, batch_size=256, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True).astype(np.float32)
         # facet vectors, one embedding per distinct value
-        FV = {}
-        for f in WEIGHTS:
-            if f == "time":
-                FV[f] = T
-                continue
-            vals = [x[f] for x in F]
-            uniq = sorted({v for v in vals if v})
-            emb = dict(zip(uniq, enc(uniq))) if uniq else {}
-            d = model.get_sentence_embedding_dimension()
-            FV[f] = np.stack([emb[v] if v else np.zeros(d, np.float32) for v in vals])
-            print(f"{mname.split('/')[-1]}: {f}: {len(uniq)} distinct values", flush=True)
+        def facet_vectors(F):
+            FV = {}
+            for f in WEIGHTS:
+                if f == "time":
+                    FV[f] = T
+                    continue
+                vals = [x[f] for x in F]
+                uniq = sorted({v for v in vals if v})
+                emb = dict(zip(uniq, enc(uniq))) if uniq else {}
+                d = model.get_sentence_embedding_dimension()
+                FV[f] = np.stack([emb[v] if v else np.zeros(d, np.float32) for v in vals])
+                print(f"{mname.split('/')[-1]}: {f}: {len(uniq)} distinct values", flush=True)
+            return FV
+        FV = facet_vectors(F)
 
         def faceted(drop=None, only=None, FV=FV):
             parts = [np.sqrt(WEIGHTS[f]) * FV[f] for f in WEIGHTS if f != drop and (only is None or f in only)]
@@ -177,6 +221,9 @@ def main() -> None:
             evaluate("one sentence per object (MiniLM)", one_sentence)
         evaluate(f"faceted ({mname.split('/')[-1]})", faceted)
         spaces[mname] = faceted
+        if F2 and mname == MODELS[-1]:
+            FV2 = facet_vectors(F2)
+            evaluate(f"faceted + vocabulary terms ({mname.split('/')[-1]})", lambda drop=None, only=None: faceted(drop, only, FV=FV2))
     # ---- ablation on the proposed space: how far each facet moves the neighbourhoods
     prop = spaces[MODELS[0]]
     full = prop()
@@ -209,6 +256,7 @@ def main() -> None:
         "models": MODELS, "queries_per_test": a.sample, "results": results, "ablation": ablation,
         "tests": {"type": "object type (head of the object name)", "dynasty": "dynasty", "site": "site (subregion)", "maker": "same maker in top 10"},
         "facet_coverage": {f: round(sum(1 for x in F if x[f]) / n, 3) for f in F[0]},
+        "terms_coverage": {f: round(sum(1 for x, y in zip(F, F2) if x[f] != y[f]) / n, 3) for f in F[0]} if F2 else None,
     }, indent=1) + "\n", encoding="utf-8")
     print("written", OUT)
 

@@ -38,3 +38,26 @@ REPRESENTATIONAL = ("statuette|statue|head|figure|figurine|relief|portrait|bust|
 PLURALS = {"shabtis": "shabti", "ushabtis": "ushabti", "scarabs": "scarab", "beads": "bead", "amulets": "amulet",
            "ostraca": "ostracon", "papyri": "papyrus", "coffins": "coffin", "stelae": "stela", "jars": "jar"}
 EXAMPLE_WORDS = "scarab, shabti, faience"
+
+# ---- vocabulary reconciliation (analysis/reconcile.py)
+# Fields reconciled, with the kind of entity each holds. Place and time are this department's main structure.
+RECONCILE = {"site": "subregion", "region": "region", "period": "period", "dynasty": "dynasty", "ruler": "reign",
+             "type": "objectName", "material": "medium", "maker": "artistDisplayName"}
+# The Met's period names that Wikidata labels differently (the Met's form -> forms to search for)
+PERIOD_ALIASES = {"ramesside": ["Ramesside Period"], "amarna period": ["Amarna Period", "Amarna period"],
+                  "predynastic period": ["Predynastic Egypt"], "predynastic": ["Predynastic Egypt"],
+                  "saite": ["Twenty-sixth Dynasty of Egypt"], "ptolemaic": ["Ptolemaic Kingdom"],
+                  "dynastic period": ["Ancient Egypt"], "meroitic period": ["Kingdom of Kush"],
+                  "twentieth century": ["20th century"], "early dynastic period": ["Early Dynastic Period (Egypt)"],
+                  "roman period": ["Roman Egypt"], "ptolemaic period": ["Ptolemaic Kingdom"],
+                  "byzantine period": ["Byzantine Egypt"], "coptic period": ["Byzantine Egypt"],
+                  "macedonian period": ["Argead dynasty"], "napatan period": ["Napata"],
+                  "late period": ["Late Period of ancient Egypt"], "old kingdom": ["Old Kingdom of Egypt"],
+                  "middle kingdom": ["Middle Kingdom of Egypt"], "new kingdom": ["New Kingdom of Egypt"],
+                  "first intermediate period": ["First Intermediate Period of Egypt"],
+                  "second intermediate period": ["Second Intermediate Period of Egypt"],
+                  "third intermediate period": ["Third Intermediate Period of Egypt"],
+                  "naqada i": ["Naqada I"], "naqada ii": ["Naqada II"], "naqada iii": ["Naqada III"],
+                  "badarian": ["Badarian culture"], "neolithic": ["Neolithic Egypt"], "paleolithic": ["Paleolithic Egypt"]}
+# Words that mark a place as a part of a site rather than the site ("Lisht North" is part of el-Lisht)
+SITE_PARTS = r"\b(north|south|east|west|northern|southern|eastern|western|upper|lower|central)\b"

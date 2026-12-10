@@ -1,0 +1,39 @@
+# Reconciles the department's sites, regions, periods, dynasties, rulers, object types, materials and makers with
+# Wikidata and the Getty vocabularies (AAT, TGN, ULAN), with Pleiades, PeriodO and Trismegistos identifiers taken
+# from Wikidata (analysis/reconcile.py). Publishes docs/data/reconciled for docs/reconciliation.html; the Vector
+# space Action runs after it. Runs after each harvest, by hand, and when the script or the overrides change.
+name: Reconcile vocabularies
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Harvest Met records"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [".github/workflows/reconcile.yml", "analysis/reconcile.py", "analysis/reconcile_overrides.json", "analysis/department.py"]
+permissions:
+  contents: write
+concurrency:
+  group: reconcile
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Reconcile
+        run: python analysis/reconcile.py
+      - name: Commit if the results changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/reconciled
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Vocabulary reconciliation: $(jq .objects docs/data/reconciled/entities.json) objects"
+          git pull --rebase origin main
+          git push

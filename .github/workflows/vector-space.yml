@@ -1,11 +1,12 @@
 # Surveys the API fields and builds and tests the department's vector space (analysis/field_survey.py,
 # analysis/vector_space.py), publishing docs/data/fields and docs/data/vectors for docs/fields.html and
-# docs/vector-space.html. Runs after each harvest, by hand, and when its scripts change.
+# docs/vector-space.html. Runs after each vocabulary reconciliation (which follows each harvest), by hand, and
+# when its scripts change.
 name: Vector space
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Harvest Met records"]
+    workflows: ["Reconcile vocabularies"]
     types: [completed]
   push:
     branches: [main]
