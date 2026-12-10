@@ -18,8 +18,11 @@ cross-collection discovery pipeline.
   before.
 - The metadata audit is built from `analysis/audit_template.html` by `analysis/build_audit.py`.
 - Vector space facets: what, subject, material, place, period, maker, time; tests on object type, dynasty, site, maker.
-- AAT: the static lookup tables miss most Egyptian object names; the audit lists them. A Getty lookup was tried and
-  set aside (2026-12-09): no external vocabulary service is queried.
+- AAT: the static lookup tables miss most Egyptian object names; the audit lists them. A first Getty lookup was set
+  aside (2026-12-09); since 2026-12-10 `analysis/reconcile.py` (the Reconcile vocabularies Action) matches sites,
+  regions, periods, dynasties, rulers, object types, materials and makers to Wikidata and the Getty vocabularies
+  (reconciliation service, and records from the new data.getty.edu/vocab platform), with Pleiades, PeriodO and
+  Trismegistos identifiers taken from Wikidata. See docs/notes/VOCABULARIES.md and docs/reconciliation.html.
 - Browser storage: IndexedDB `met-live-audit-dept10`.
 
 ## Files

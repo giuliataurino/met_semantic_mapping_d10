@@ -18,6 +18,7 @@ up for that; the choices live in [`analysis/department.py`](analysis/department.
 | [`fields.html`](docs/fields.html) | Which API fields describe the objects, and which are candidates for semantic mapping? |
 | [`semantic-analysis.html`](docs/semantic-analysis.html) | Object types and materials against AAT, place and time, makers, subjects, every field, a semantic map, every object |
 | [`vector-space.html`](docs/vector-space.html) | How should the objects be embedded? A faceted space, tested by hiding a field |
+| [`reconciliation.html`](docs/reconciliation.html) | Which Wikidata, AAT, TGN, ULAN, Pleiades and PeriodO entries match the department's sites, periods, rulers, types and materials? |
 | [`diagnostics.html`](docs/diagnostics.html) | What does the harvester store, and how does the record model read each record? |
 | [`live.html`](docs/live.html) | The same audit on today's API records, with images, measurements and geography |
 
@@ -28,7 +29,8 @@ The Met refuses requests made by web pages on other sites, so the pages read dat
 | Action | Does | Publishes |
 |---|---|---|
 | **Harvest Met records** ([`harvest.yml`](.github/workflows/harvest.yml)) | harvests department 10 from the Collection API (`analysis/fetch_api.py`), resuming from a cache | `docs/data/dept10/` |
-| **Vector space** ([`vector-space.yml`](.github/workflows/vector-space.yml)) | field survey and vector space on the snapshot, after each harvest | `docs/data/fields/`, `docs/data/vectors/` |
+| **Reconcile vocabularies** ([`reconcile.yml`](.github/workflows/reconcile.yml)) | matches place, time, type, material and maker values to Wikidata and the Getty vocabularies, after each harvest | `docs/data/reconciled/` |
+| **Vector space** ([`vector-space.yml`](.github/workflows/vector-space.yml)) | field survey and vector space on the snapshot, after each reconciliation | `docs/data/fields/`, `docs/data/vectors/` |
 | **Site** ([`site.yml`](.github/workflows/site.yml)) | downloads the Open Access CSV, builds the front page, the audit and the diagnostics | `index.html`, `docs/semantic-analysis.html`, `docs/objects.json` |
 
 ## Run locally
