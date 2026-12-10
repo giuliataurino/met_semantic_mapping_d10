@@ -469,7 +469,7 @@ def main() -> None:
                     gv = getty_vocab[kind]
                     wd_gid = e.get(gv, "") if status in ("matched", "broader", "review") else ""
                     gid, agree, gwhy = choose_getty(svc, gv, v, wd_gid, gres.get(v) or [])
-                    if gid and gv == "tgn" and agree == "getty" and not re.search(r"Egypt|Sudan|Nubia|Misr", " ".join(svc.getty_chain("tgn", gid, 5))):
+                    if gid and gv == "tgn" and agree == "getty" and not re.search(r"egypt|sudan|nubia|misr", norm(" ".join(svc.getty_chain("tgn", gid, 5)))):
                         gid = ""  # a place of that name elsewhere (Thebes in Greece)
                     if gid:
                         e[gv], e["getty_agreement"], e["getty_reason"] = gid, agree, gwhy
@@ -480,7 +480,7 @@ def main() -> None:
                                     e.pop(x, None)
                             e["status"], e["reason"] = "matched", gwhy
                         elif agree == "agree" and status == "review":
-                            e["status"], e["reason"] = "matched", "Wikidata and the Getty search give the same AAT entry; " + why
+                            e["status"], e["reason"] = "matched", f"Wikidata and the Getty search give the same {gv.upper()} entry; " + why
             for gv in ("aat", "tgn", "ulan"):
                 if e.get(gv) and e["status"] in ("matched", "broader", "met", "review"):
                     rec = svc.getty_record(gv, e[gv])
