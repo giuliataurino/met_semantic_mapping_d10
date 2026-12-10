@@ -317,9 +317,11 @@ class Services:
             if not rec or not rec["broader"]:
                 break
             up = rec["broader"][0]
-            if up["id"] in seen or re.search(r"hierarch|facet|top of|world|\bthesaurus\b", up["label"], re.I):
+            label = up["label"] or (self.getty_record(vocab, up["id"]) or {}).get("label", "")
+            if up["id"] in seen or re.search(r"hierarch|facet|top of|world|\bthesaurus\b", label, re.I):
                 break
-            chain.append(up["label"])
+            if label and not label.startswith("<"):  # AAT guide terms ("<sculpture by technique>") are not concepts
+                chain.append(label)
             seen.add(up["id"])
             gid, depth = up["id"], depth - 1
         return chain
@@ -331,8 +333,16 @@ class Services:
 
 # ---------------------------------------------------------------- matching
 
-def choose_wikidata(svc: Services, kind: str, value: str, override: str | None):
-    """The Wikidata item for a value, with status, reason and the candidates considered."""
+ARTWORK = re.compile(r"metropolitan museum|artwork|work of art|painting by|sculpture by|\bobject\b.*\bmuseum|\b\d{3,4} (?:bce?|ad|ce)\b|"
+                     r"museum object|archaeological artifact|item in", re.I)
+PROCESS = re.compile(r"\((?:process|processes|technique|techniques|function|activity|action|discipline|concept|"
+                     r"species|genus|family|people|culture|style|period)\b", re.I)
+
+
+def choose_wikidata(svc: Services, kind: str, value: str, override: str | None, gids: set[str] = frozenset()):
+    """The Wikidata item for a value, with status, reason and the candidates considered. For types and materials,
+    gids are the AAT entries the Getty search returns: an item whose AAT identifier is among them is preferred, and
+    items that are single artworks (Wikidata holds many Met objects, labelled "Jar Label" or "Bead") are left out."""
     cands = []
     if override:
         info = svc.wd_info([override]).get(override, {})
@@ -352,6 +362,10 @@ def choose_wikidata(svc: Services, kind: str, value: str, override: str | None):
         c["fits"] = bool(fits.search(text))
         c["egypt"] = i.get("egypt_country") or bool(re.search(EGYPT, i.get("description", "") + " " + i.get("label", ""), re.I))
         c["score"] = 3 * c["exact"] + 2 * c["fits"] + (2 if c["egypt"] else 0) * (kind in ("site", "region", "period", "dynasty", "ruler")) - 0.05 * c["rank"] - 1.5 * c["broader"]
+        if kind in ("type", "material"):
+            if ARTWORK.search(i.get("description", "") + " " + " ".join(i.get("types", []))) and not i.get("aat"):
+                c["fits"], c["score"] = False, c["score"] - 5
+            c["score"] += 2.5 * (i.get("aat", "") in gids) + 0.5 * bool(i.get("aat"))
         c["label"], c["description"] = i.get("label", ""), i.get("description", "")
     best = {}
     for c in sorted(cands, key=lambda c: -c["score"]):
@@ -373,14 +387,19 @@ def choose_wikidata(svc: Services, kind: str, value: str, override: str | None):
 
 def choose_getty(svc: Services, vocab: str, value: str, wd_id: str, results: list[dict]):
     """A Getty entry for a value: Wikidata's identifier when Getty's own search agrees or Getty has nothing better,
-    else Getty's best candidate when its name is the value."""
+    else Getty's best candidate when its name is the value. For AAT, an entry named exactly as the value wins over a
+    Wikidata item that points elsewhere ("scarab": "scarabs (carvings)", not the beetle family)."""
     ids = [r["id"].split("/")[-1] for r in results]
     if wd_id and wd_id in ids:
         return wd_id, "agree", "Wikidata and the Getty search give the same entry"
+    if wd_id and vocab == "aat":
+        for r in results[:3]:
+            if same(r["name"], value) and not PROCESS.search(r["name"]):
+                return r["id"].split("/")[-1], "getty", "the Getty search's entry has this name; the Wikidata item points to another AAT entry"
     if wd_id:
         return wd_id, "wikidata", "from Wikidata; the Getty search ranks other entries first" if ids else "from Wikidata"
     for r in results[:3]:
-        if same(r["name"], value):
+        if same(r["name"], value) and not PROCESS.search(r["name"]):
             return r["id"].split("/")[-1], "getty", "the Getty search's entry has this name"
     return "", "", ""
 
@@ -438,7 +457,8 @@ def main() -> None:
                          wikidata=m["wikidata"], ulan=m["ulan"] or info.get("ulan", ""), label=info.get("label", ""),
                          description=info.get("description", ""))
             else:
-                wd, status, why, cands = choose_wikidata(svc, kind, v, (overrides.get(kind) or {}).get(v) if isinstance(overrides.get(kind), dict) else None)
+                gids = {x["id"].split("/")[-1] for x in (gres.get(v) or [])[:5] if not PROCESS.search(x.get("name", ""))}
+                wd, status, why, cands = choose_wikidata(svc, kind, v, (overrides.get(kind) or {}).get(v) if isinstance(overrides.get(kind), dict) else None, gids)
                 e.update(status=status, reason=why, candidates=cands)
                 if wd and status != "none":
                     e.update(wikidata=wd["id"], label=wd.get("label", ""), description=wd.get("description", ""))
@@ -449,10 +469,18 @@ def main() -> None:
                     gv = getty_vocab[kind]
                     wd_gid = e.get(gv, "") if status in ("matched", "broader", "review") else ""
                     gid, agree, gwhy = choose_getty(svc, gv, v, wd_gid, gres.get(v) or [])
+                    if gid and gv == "tgn" and agree == "getty" and not re.search(r"Egypt|Sudan|Nubia|Misr", " ".join(svc.getty_chain("tgn", gid, 5))):
+                        gid = ""  # a place of that name elsewhere (Thebes in Greece)
                     if gid:
                         e[gv], e["getty_agreement"], e["getty_reason"] = gid, agree, gwhy
-                        if status in ("none", "review") and agree == "getty":
+                        if agree == "getty" and (status in ("none", "review") or wd_gid):
+                            # the Getty entry alone: the Wikidata candidate was not accepted, so none of its links are kept
+                            for x in ("wikidata", "label", "description", "aat", "ulan", "tgn", "pleiades", "periodo", "tm", "coord"):
+                                if x != gv:
+                                    e.pop(x, None)
                             e["status"], e["reason"] = "matched", gwhy
+                        elif agree == "agree" and status == "review":
+                            e["status"], e["reason"] = "matched", "Wikidata and the Getty search give the same AAT entry; " + why
             for gv in ("aat", "tgn", "ulan"):
                 if e.get(gv) and e["status"] in ("matched", "broader", "met", "review"):
                     rec = svc.getty_record(gv, e[gv])
