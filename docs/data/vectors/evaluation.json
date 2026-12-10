@@ -18,43 +18,50 @@
  "results": [
   {
    "space": "one sentence per object (MiniLM)",
-   "type": 0.782,
-   "dynasty": 0.75,
-   "site": 0.825,
+   "type": 0.783,
+   "dynasty": 0.746,
+   "site": 0.824,
    "maker": 0.489
   },
   {
    "space": "faceted (all-MiniLM-L6-v2)",
-   "type": 0.66,
+   "type": 0.648,
    "dynasty": 0.821,
-   "site": 0.843,
+   "site": 0.845,
    "maker": 0.609
   },
   {
    "space": "faceted (bge-small-en-v1.5)",
-   "type": 0.654,
+   "type": 0.648,
    "dynasty": 0.844,
    "site": 0.849,
    "maker": 0.607
+  },
+  {
+   "space": "faceted + vocabulary terms (bge-small-en-v1.5)",
+   "type": 0.646,
+   "dynasty": 0.849,
+   "site": 0.849,
+   "maker": 0.606
   }
  ],
  "ablation": [
   {
    "facet": "what",
    "weight": 0.2,
-   "neighbours_changed": 0.419,
+   "neighbours_changed": 0.407,
    "objects_with_facet": 25785
   },
   {
    "facet": "subject",
    "weight": 0.18,
-   "neighbours_changed": 0.296,
+   "neighbours_changed": 0.298,
    "objects_with_facet": 12042
   },
   {
    "facet": "material",
    "weight": 0.14,
-   "neighbours_changed": 0.271,
+   "neighbours_changed": 0.272,
    "objects_with_facet": 25818
   },
   {
@@ -78,7 +85,7 @@
   {
    "facet": "time",
    "weight": 0.16,
-   "neighbours_changed": 0.153,
+   "neighbours_changed": 0.152,
    "objects_with_facet": 25796
   }
  ],
@@ -95,5 +102,13 @@
   "place": 0.697,
   "period": 1.0,
   "maker": 0.02
+ },
+ "terms_coverage": {
+  "what": 0.781,
+  "subject": 0.0,
+  "material": 0.885,
+  "place": 0.649,
+  "period": 0.993,
+  "maker": 0.019
  }
 }
