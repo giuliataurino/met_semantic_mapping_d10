@@ -6,9 +6,7 @@
   "wikidata": "wbsearchentities and query.wikidata.org",
   "getty_reconcile": "https://services.getty.edu/vocab/reconcile/",
   "getty_records": "https://data.getty.edu/vocab",
-  "calls": {
-   "gettyraw": 138
-  },
+  "calls": {},
   "failures": {}
  },
  "met_links": {
@@ -27,17 +25,17 @@
    "objects_with_field": 16927,
    "status": {
     "broader": 5,
-    "matched": 86,
-    "review": 74,
+    "matched": 101,
+    "review": 59,
     "none": 56
    },
-   "mentions_linked": 14351,
+   "mentions_linked": 14987,
    "mentions": 16927,
    "linked_to": {
     "wikidata": 91,
     "aat": 1,
     "ulan": 0,
-    "tgn": 10,
+    "tgn": 48,
     "pleiades": 55,
     "periodo": 0,
     "tm": 52
@@ -151,7 +149,16 @@
      "label": "El-Assasif",
      "description": "ancient necropolis in Egypt",
      "pleiades": "21234998",
-     "coord": "Point(32.611947348 25.735688633)"
+     "coord": "Point(32.611947348 25.735688633)",
+     "tgn": "7521534",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Al 'Asāsīf",
+     "tgn_broader": [
+      "Qinā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Southern Asasif",
@@ -249,7 +256,16 @@
      "description": "Egyptian archaeological site",
      "pleiades": "149576487",
      "tm": "2767",
-     "coord": "Point(30.905555555 27.661666666)"
+     "coord": "Point(30.905555555 27.661666666)",
+     "tgn": "7001195",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "al-ʻAmārnah",
+     "tgn_broader": [
+      "Al Minyā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Valley of the Kings",
@@ -310,8 +326,8 @@
     {
      "value": "Saqqara",
      "objects": 448,
-     "status": "review",
-     "reason": "two items fit equally well: Saqqara and Saqqara",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q192134",
@@ -332,11 +348,15 @@
        "score": 2.95
       }
      ],
-     "wikidata": "Q192134",
-     "label": "Saqqara",
-     "description": "village in Giza Governorate, Egypt",
-     "pleiades": "796289136",
-     "coord": "Point(31.233333333 29.85)"
+     "tgn": "7001269",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Ṣaqqâra",
+     "tgn_broader": [
+      "Al Jīzah",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Qantir (Piramesse)",
@@ -366,7 +386,16 @@
      "wikidata": "Q2097405",
      "label": "Qantir",
      "description": "village in Sharqia Governorate, Egypt",
-     "coord": "Point(31.83795 30.803188888)"
+     "coord": "Point(31.83795 30.803188888)",
+     "tgn": "7539675",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Qantīr",
+     "tgn_broader": [
+      "Ash Sharqīyah",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Abydos",
@@ -669,7 +698,7 @@
      "value": "Medinet Habu",
      "objects": 73,
      "status": "matched",
-     "reason": "Wikidata and the Getty search give the same AAT entry; two items fit equally well: Medinet Habu and Mortuary Temple of Ramesses III",
+     "reason": "Wikidata and the Getty search give the same TGN entry; two items fit equally well: Medinet Habu and Mortuary Temple of Ramesses III",
      "candidates": [
       {
        "id": "Q932622",
@@ -764,7 +793,16 @@
      "description": "archaeological site in Sudan (Nubia)",
      "pleiades": "795838",
      "tm": "3170",
-     "coord": "Point(31.46 22.2)"
+     "coord": "Point(31.46 22.2)",
+     "tgn": "4003830",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Faras",
+     "tgn_broader": [
+      "Kassala",
+      "As Sūdān",
+      "Africa"
+     ]
     },
     {
      "value": "Lahun",
@@ -796,7 +834,16 @@
      "description": "village in Faiyum Governorate, Egypt",
      "pleiades": "736953",
      "tm": "2024",
-     "coord": "Point(30.966666666 29.228611111)"
+     "coord": "Point(30.966666666 29.228611111)",
+     "tgn": "7001452",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Al Lāhūn",
+     "tgn_broader": [
+      "Al Fayyūm",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "el-Khokha",
@@ -843,8 +890,8 @@
     {
      "value": "Hibis",
      "objects": 55,
-     "status": "review",
-     "reason": "best candidate lacks the label and the type and a link to Egypt",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q157124",
@@ -865,18 +912,14 @@
        "score": -0.1
       }
      ],
-     "wikidata": "Q157124",
-     "label": "Hibiscus",
-     "description": "genus of plants",
-     "aat": "300374983",
-     "aat_label": "Hibiscus (genus)",
-     "aat_broader": [
-      "Malvaceae (family)",
-      "Malvales (order)",
-      "Rosanae (superorder)",
-      "Magnoliopsida (class)",
-      "Angiospermae (division)",
-      "Plantae (kingdom)"
+     "tgn": "8730201",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Hibis",
+     "tgn_broader": [
+      "Al Wādī al Jadīd",
+      "Miṣr",
+      "Africa"
      ]
     },
     {
@@ -896,13 +939,22 @@
      "label": "Deir el-Ballas",
      "description": "Egyptian site of a royal palace of the Seventeenth Dynasty",
      "tm": "2755",
-     "coord": "Point(32.76672222 26.01678611)"
+     "coord": "Point(32.76672222 26.01678611)",
+     "tgn": "8730126",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Deir Al-Ballas",
+     "tgn_broader": [
+      "Qinā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Asyut (Lykopolis)",
      "objects": 47,
-     "status": "review",
-     "reason": "two items fit equally well: Asyut and Assiut Airport",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q29962",
@@ -923,11 +975,15 @@
        "score": 5.95
       }
      ],
-     "wikidata": "Q29962",
-     "label": "Asyut",
-     "description": "city in Egypt",
-     "tm": "1271",
-     "coord": "Point(31.171388888 27.186944444)"
+     "tgn": "7001111",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Asyūţ",
+     "tgn_broader": [
+      "Asyūţ",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Southern Asasif, unfinished temple area",
@@ -1087,7 +1143,16 @@
      "label": "Serabit el-Khadim",
      "description": "Archaeological site in southwestern Sinai",
      "pleiades": "816186710",
-     "coord": "Point(33.459407 29.036733)"
+     "coord": "Point(33.459407 29.036733)",
+     "tgn": "7032653",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Serabit el-Khadim",
+     "tgn_broader": [
+      "Janūb Sīnā'",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Nag el-Deir",
@@ -1194,7 +1259,16 @@
      "label": "Meidum",
      "description": "village in Beni Suef Governorate, Egypt",
      "tm": "1386",
-     "coord": "Point(31.172034 29.372448)"
+     "coord": "Point(31.172034 29.372448)",
+     "tgn": "8713108",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Meidum",
+     "tgn_broader": [
+      "Banī Suwayf",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Dahshur",
@@ -1225,7 +1299,16 @@
      "label": "Dahshur",
      "description": "village in Giza Governorate, Egypt",
      "tm": "2751",
-     "coord": "Point(31.233333333 29.8)"
+     "coord": "Point(31.233333333 29.8)",
+     "tgn": "7030717",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Dahshūr",
+     "tgn_broader": [
+      "Al Jīzah",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Karnak",
@@ -1286,7 +1369,16 @@
      "label": "Aswan",
      "description": "Egyptian city",
      "pleiades": "786123",
-     "coord": "Point(32.899730555 24.088919444)"
+     "coord": "Point(32.899730555 24.088919444)",
+     "tgn": "7001112",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Aswān",
+     "tgn_broader": [
+      "Aswān",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Asasif, Birabi",
@@ -1306,7 +1398,7 @@
      "value": "Hermopolis (Ashmunein; Khemenu)",
      "objects": 24,
      "status": "matched",
-     "reason": "Wikidata and the Getty search give the same AAT entry; two items fit equally well: Hermopolis and Hermopolis",
+     "reason": "Wikidata and the Getty search give the same TGN entry; two items fit equally well: Hermopolis and Hermopolis",
      "candidates": [
       {
        "id": "Q732908",
@@ -1373,7 +1465,16 @@
      "description": "village and archaeological site in Egypt",
      "pleiades": "786084",
      "tm": "1628",
-     "coord": "Point(32.4833 25.4833)"
+     "coord": "Point(32.4833 25.4833)",
+     "tgn": "8712055",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Gebelein",
+     "tgn_broader": [
+      "Al Uqşur",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Tell el-Yahudiya",
@@ -1409,8 +1510,8 @@
     {
      "value": "Akhmim (Khemmis, Panopolis)",
      "objects": 22,
-     "status": "review",
-     "reason": "two items fit equally well: Akhmim and Panopolis",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q340572",
@@ -1431,18 +1532,21 @@
        "score": 4.45
       }
      ],
-     "wikidata": "Q340572",
-     "label": "Akhmim",
-     "description": "city in the Sohag Governorate of Upper Egypt",
-     "pleiades": "756613",
-     "tm": "1589",
-     "coord": "Point(31.746111111 26.564166666)"
+     "tgn": "7001190",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Akhmīm",
+     "tgn_broader": [
+      "Sūhāj",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Napata",
      "objects": 21,
-     "status": "review",
-     "reason": "best candidate lacks a link to Egypt",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q743282",
@@ -1463,11 +1567,15 @@
        "score": 2.85
       }
      ],
-     "wikidata": "Q743282",
-     "label": "Napata",
-     "description": "city",
-     "tm": "3453",
-     "coord": "Point(31.81666667 18.53333333)"
+     "tgn": "8711647",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Napata",
+     "tgn_broader": [
+      "Northern",
+      "As Sūdān",
+      "Africa"
+     ]
     },
     {
      "value": "Ramesseum Area",
@@ -1504,8 +1612,8 @@
     {
      "value": "Hiw",
      "objects": 19,
-     "status": "review",
-     "reason": "best candidate lacks a link to Egypt",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q3273382",
@@ -1526,10 +1634,15 @@
        "score": 2.9
       }
      ],
-     "wikidata": "Q3273382",
-     "label": "Hiroshima-Nishi Airport",
-     "description": "airport in Hiroshima, Japan",
-     "coord": "Point(132.413888888 34.366944444)"
+     "tgn": "7534795",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Hiw",
+     "tgn_broader": [
+      "Qinā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Mahasna",
@@ -1749,7 +1862,16 @@
      "description": "village and archaeological site in Middle Egypt",
      "pleiades": "112509596",
      "tm": "414",
-     "coord": "Point(30.875280555 27.931388888)"
+     "coord": "Point(30.875280555 27.931388888)",
+     "tgn": "7030466",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Beni Hasan",
+     "tgn_broader": [
+      "Al Minyā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Deir Rifa",
@@ -1768,8 +1890,8 @@
     {
      "value": "el-Deir",
      "objects": 9,
-     "status": "review",
-     "reason": "best candidate lacks a link to Egypt",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q345467",
@@ -1790,11 +1912,15 @@
        "score": 1.95
       }
      ],
-     "wikidata": "Q345467",
-     "label": "Ad Deir",
-     "description": "building carved out of rock in Petra, Jordan",
-     "pleiades": "783362997",
-     "coord": "Point(35.430927 30.338228)"
+     "tgn": "7523752",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "El-Deîr",
+     "tgn_broader": [
+      "Sūhāj",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "site V",
@@ -2025,7 +2151,16 @@
      "description": "archaeological site in the Egyptian depression of el-Dakhla",
      "pleiades": "776223",
      "tm": "3559",
-     "coord": "Point(28.813311111 25.664830555)"
+     "coord": "Point(28.813311111 25.664830555)",
+     "tgn": "7030401",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Deir el-Hagar",
+     "tgn_broader": [
+      "Al Wādī al Jadīd",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "North Saqqara",
@@ -2343,8 +2478,8 @@
     {
      "value": "Armant (Iuny, Hermonthis)",
      "objects": 4,
-     "status": "review",
-     "reason": "best candidate lacks the type",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q23955163",
@@ -2365,10 +2500,15 @@
        "score": -0.55
       }
      ],
-     "wikidata": "Q23955163",
-     "label": "Armant",
-     "description": "markas of Egypt",
-     "coord": "Point(32.499166666 25.629722222)"
+     "tgn": "7001194",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Armant",
+     "tgn_broader": [
+      "Qinā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Valley of the Queens (Biban el-Malikat)",
@@ -2590,7 +2730,16 @@
      "description": "former island in Aswan, Egypt",
      "pleiades": "786089",
      "tm": "1767",
-     "coord": "Point(32.884166666 24.021527777)"
+     "coord": "Point(32.884166666 24.021527777)",
+     "tgn": "7001268",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Philae",
+     "tgn_broader": [
+      "Aswān",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Qurnet Murai",
@@ -2739,8 +2888,8 @@
     {
      "value": "Tukh",
      "objects": 3,
-     "status": "review",
-     "reason": "best candidate lacks the type",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q22929220",
@@ -2761,10 +2910,15 @@
        "score": -0.05
       }
      ],
-     "wikidata": "Q22929220",
-     "label": "Toukh",
-     "description": "county (markaz) in Egypt",
-     "coord": "Point(31.20071 30.35394)"
+     "tgn": "1095133",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Ţūkh",
+     "tgn_broader": [
+      "Al Minyā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Memphite necropolis",
@@ -2825,8 +2979,8 @@
     {
      "value": "Tarif",
      "objects": 2,
-     "status": "review",
-     "reason": "best candidate lacks the type and a link to Egypt",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q21512321",
@@ -2847,9 +3001,15 @@
        "score": 1.85
       }
      ],
-     "wikidata": "Q21512321",
-     "label": "Tarif",
-     "description": "family name"
+     "tgn": "7524248",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "El Tarif",
+     "tgn_broader": [
+      "Maţrūḩ",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Qasr wa el-Sayed",
@@ -2887,7 +3047,16 @@
      "label": "Gurob",
      "description": "Archaeological site in Egypt",
      "tm": "720",
-     "coord": "Point(30.95 29.2)"
+     "coord": "Point(30.95 29.2)",
+     "tgn": "7033043",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Gurob",
+     "tgn_broader": [
+      "Al Fayyūm",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Qurna",
@@ -2994,7 +3163,16 @@
      "description": "necropolis in Faiyum Governorate, Egypt",
      "pleiades": "736918",
      "tm": "747",
-     "coord": "Point(30.899 29.274)"
+     "coord": "Point(30.899 29.274)",
+     "tgn": "5004210",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Hawara",
+     "tgn_broader": [
+      "Al Fayyūm",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Hiba (Ankyronpolis)",
@@ -3065,8 +3243,8 @@
     {
      "value": "Manfalut",
      "objects": 2,
-     "status": "review",
-     "reason": "two items fit equally well: Manfalut and Manfalut",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q556095",
@@ -3087,10 +3265,15 @@
        "score": 1.9
       }
      ],
-     "wikidata": "Q556095",
-     "label": "Manfalut",
-     "description": "city",
-     "coord": "Point(30.970277777 27.312777777)"
+     "tgn": "1095587",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Manfalût",
+     "tgn_broader": [
+      "Asyūţ",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Maghagha",
@@ -3432,7 +3615,16 @@
      "description": "village and archaeological site in Egypt",
      "pleiades": "786084",
      "tm": "1628",
-     "coord": "Point(32.4833 25.4833)"
+     "coord": "Point(32.4833 25.4833)",
+     "tgn": "8712055",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Gebelein",
+     "tgn_broader": [
+      "Al Uqşur",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Haraga",
@@ -3492,7 +3684,16 @@
      "wikidata": "Q286169",
      "label": "El-Tarif",
      "description": "village and archaeological site in Egypt",
-     "coord": "Point(32.637805555 25.739644444)"
+     "coord": "Point(32.637805555 25.739644444)",
+     "tgn": "7524248",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "El Tarif",
+     "tgn_broader": [
+      "Maţrūḩ",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Adana",
@@ -3597,7 +3798,16 @@
      "wikidata": "Q287716",
      "label": "Medamud",
      "description": "village in Luxor Governorate, Egypt",
-     "coord": "Point(32.7125 25.733330555)"
+     "coord": "Point(32.7125 25.733330555)",
+     "tgn": "8730228",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Medamud",
+     "tgn_broader": [
+      "Al Uqşur",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Buhen",
@@ -3640,8 +3850,8 @@
     {
      "value": "Asyut (Assiut, Siut; Lykopolis)",
      "objects": 1,
-     "status": "review",
-     "reason": "two items fit equally well: Asyut and Assiut Airport",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q29962",
@@ -3662,11 +3872,15 @@
        "score": 3.3
       }
      ],
-     "wikidata": "Q29962",
-     "label": "Asyut",
-     "description": "city in Egypt",
-     "tm": "1271",
-     "coord": "Point(31.171388888 27.186944444)"
+     "tgn": "7001111",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Asyūţ",
+     "tgn_broader": [
+      "Asyūţ",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Sheikh abd el-Qurna",
@@ -3756,8 +3970,8 @@
     {
      "value": "Mallawi",
      "objects": 1,
-     "status": "review",
-     "reason": "two items fit equally well: Mallawi and Mallawi",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q22929574",
@@ -3778,10 +3992,15 @@
        "score": 1.9
       }
      ],
-     "wikidata": "Q22929574",
-     "label": "Mallawi",
-     "description": "district in Egypt",
-     "coord": "Point(30.841666666 27.731388888)"
+     "tgn": "1095586",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Mallawī",
+     "tgn_broader": [
+      "Al Minyā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Cusae (Qis)",
@@ -3888,8 +4107,8 @@
     {
      "value": "Balyana",
      "objects": 1,
-     "status": "review",
-     "reason": "best candidate lacks the type and a link to Egypt",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q15712007",
@@ -3910,9 +4129,15 @@
        "score": -0.1
       }
      ],
-     "wikidata": "Q15712007",
-     "label": "Balyana",
-     "description": "genus of leaf beetles"
+     "tgn": "1095238",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Al Balyanā",
+     "tgn_broader": [
+      "Sūhāj",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Cemetery B",
@@ -4327,7 +4552,16 @@
      "wikidata": "Q935454",
      "label": "Qift",
      "description": "town in Egypt",
-     "coord": "Point(32.816666666 26.0)"
+     "coord": "Point(32.816666666 26.0)",
+     "tgn": "7001262",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Qifṭ",
+     "tgn_broader": [
+      "Qinā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Qau District (?)",
@@ -4362,7 +4596,7 @@
      "value": "Hermopolis (el-Ashmunein; Khemenu)",
      "objects": 1,
      "status": "matched",
-     "reason": "Wikidata and the Getty search give the same AAT entry; two items fit equally well: Hermopolis and Hermopolis",
+     "reason": "Wikidata and the Getty search give the same TGN entry; two items fit equally well: Hermopolis and Hermopolis",
      "candidates": [
       {
        "id": "Q732908",
@@ -4535,7 +4769,17 @@
      "wikidata": "Q2993461",
      "label": "Old Cairo",
      "description": "historic area in Cairo, Egypt",
-     "coord": "Point(31.2333 30.0167)"
+     "coord": "Point(31.2333 30.0167)",
+     "tgn": "7024441",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Mişr al Qadīmah",
+     "tgn_broader": [
+      "Al Qāhirah",
+      "Al Qāhirah",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Hihya",
@@ -4559,7 +4803,16 @@
      "wikidata": "Q4165655",
      "label": "Hihya",
      "description": "human settlement in Egypt",
-     "coord": "Point(31.5904 30.668702)"
+     "coord": "Point(31.5904 30.668702)",
+     "tgn": "1095492",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Hihyā",
+     "tgn_broader": [
+      "Ash Sharqīyah",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Sidmant el-Gebel (Sedment)",
@@ -4645,8 +4898,8 @@
     {
      "value": "Upper Egypt",
      "objects": 1,
-     "status": "review",
-     "reason": "best candidate lacks the type",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q203751",
@@ -4667,10 +4920,14 @@
        "score": 4.9
       }
      ],
-     "wikidata": "Q203751",
-     "label": "Upper Egypt",
-     "description": "strip of land that spans from the first cataract at Aswan to Mephis latitudinally, and longitudinally along the Ro Henu corridor, the terrestrial gateway of the Mu-qed conduit",
-     "coord": "Point(32.7 24.1)"
+     "tgn": "7001437",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Aş Şa'īd",
+     "tgn_broader": [
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Sais (Sa el-Hagar)",
@@ -4830,7 +5087,16 @@
      "label": "El-Assasif",
      "description": "ancient necropolis in Egypt",
      "pleiades": "21234998",
-     "coord": "Point(32.611947348 25.735688633)"
+     "coord": "Point(32.611947348 25.735688633)",
+     "tgn": "7521534",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Al 'Asāsīf",
+     "tgn_broader": [
+      "Qinā",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Sheikh Abd el-Qurha",
@@ -5309,17 +5575,17 @@
    "values_tried": 41,
    "objects_with_field": 17678,
    "status": {
-    "review": 10,
-    "matched": 13,
-    "none": 18
+    "matched": 14,
+    "none": 18,
+    "review": 9
    },
-   "mentions_linked": 11426,
+   "mentions_linked": 21399,
    "mentions": 27770,
    "linked_to": {
     "wikidata": 13,
     "aat": 0,
     "ulan": 0,
-    "tgn": 1,
+    "tgn": 5,
     "pleiades": 6,
     "periodo": 0,
     "tm": 1
@@ -5328,8 +5594,8 @@
     {
      "value": "Upper Egypt",
      "objects": 9973,
-     "status": "review",
-     "reason": "two items fit equally well: Upper Egypt and Mission \"Sui Iuris\" of Upper Egypt",
+     "status": "matched",
+     "reason": "the Getty search's entry has this name",
      "candidates": [
       {
        "id": "Q203751",
@@ -5350,10 +5616,14 @@
        "score": 4.95
       }
      ],
-     "wikidata": "Q203751",
-     "label": "Upper Egypt",
-     "description": "strip of land that spans from the first cataract at Aswan to Mephis latitudinally, and longitudinally along the Ro Henu corridor, the terrestrial gateway of the Mu-qed conduit",
-     "coord": "Point(32.7 24.1)"
+     "tgn": "7001437",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Aş Şa'īd",
+     "tgn_broader": [
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Thebes",
@@ -5559,7 +5829,16 @@
      ],
      "wikidata": "Q630356",
      "label": "Lower Nubia",
-     "description": "northernmost part of Nubia"
+     "description": "northernmost part of Nubia",
+     "tgn": "8722470",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Lower Nubia",
+     "tgn_broader": [
+      "Northern",
+      "As Sūdān",
+      "Africa"
+     ]
     },
     {
      "value": "Nubia",
@@ -5712,7 +5991,15 @@
      "wikidata": "Q463871",
      "label": "Lower Egypt",
      "description": "northernmost region of Egypt",
-     "coord": "Point(31.1 30.6)"
+     "coord": "Point(31.1 30.6)",
+     "tgn": "7001436",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Mişr Baḩr",
+     "tgn_broader": [
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "near Qasr el-Sagha",
@@ -5788,7 +6075,16 @@
      "label": "Dakhla Oasis",
      "description": "depression in the Western Desert, Egypt",
      "pleiades": "776172",
-     "coord": "Point(29.166666666 25.516666666)"
+     "coord": "Point(29.166666666 25.516666666)",
+     "tgn": "1005992",
+     "getty_agreement": "getty",
+     "getty_reason": "the Getty search's entry has this name",
+     "tgn_label": "Dākhilah, Al Wāḥāt ad",
+     "tgn_broader": [
+      "Al Wādī al Jadīd",
+      "Miṣr",
+      "Africa"
+     ]
     },
     {
      "value": "Delta",
